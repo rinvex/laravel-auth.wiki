@@ -60,4 +60,4 @@
 
 5. Done!
     
-    **If you know anyway to make installation simpler or avoid some steps, please send a PR.**
+    **If you can make installation simpler or avoid some steps, please send a PR.**
