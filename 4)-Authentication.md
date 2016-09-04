@@ -18,71 +18,81 @@
     - [The Authenticatable Contract](#the-authenticatable-contract)
 - [Events](#events)
 
+
+While this package complies almost in every way with default Laravel authentication techniques, and considered to be fully compatible with the standard API, it provides some extra features on top of it which we'll spot the light on here, but first we must review the core foundation of [Laravel Authentication](https://laravel.com/docs/5.3/authentication).
+
+
+## Notes
+
+- This package overrides the default `session` guard with another instance in the **same name**, that's why it's done automatically behind scenes without changing any config or code manually.
+- Also this package overrides the default eloquent user provider with a custom `eloquent` provider, again with the **same name** so it's been replaced implicitly to take effect on default Laravel installations.
+- The new `session` guard shipped with this package checks user's state, if it's moderated then it won't be able to login. Reference: `\Rinvex\Fort\Guards\SessionGuard::login`
+- You've two persistence modes, `single` and `multiple` that you can set in the config options. If it's `single` then users won't be able to login through multiple devices at the same time, since the last login will invalidate all other active sessions.
+- Every login attempt is checked for verified email address, if it's not verified then it fails. Also it checks if Two-Factor authentication is enabled or not, if enabled it will redirect back to Two-Factor authentication form that's required before proceeding.
+
+
+## Features
+
+- **Uses default Laravel authentication mechanisms**
+- Login using username or email
+- Simple registration process
+- Two-Factor Authentication
+- Login throttling
+- Social Authentication via Socialite
+- Time-based One-time Password Authentication
+- SMS based Two-Factor Authentication via Authy/Twilio
+
+
 ## Introduction
 
-> {tip} **Want to get started fast?** Just run `php artisan make:auth` in a fresh Laravel application and navigate your browser to `http://your-app.dev/register` or any other URL that is assigned to your application. This single command will take care of scaffolding your entire authentication system!
+> **To get started fast** this package take care of scaffolding your entire authentication system! It's shipped with all basic functionality with required routes, controllers, and other resources ready for usage.
 
-Laravel makes implementing authentication very simple. In fact, almost everything is configured for you out of the box. The authentication configuration file is located at `config/auth.php`, which contains several well documented options for tweaking the behavior of the authentication services.
+**Rinvex Fort** makes implementing authentication very simple. In fact, almost everything is configured for you out of the box. Configuration file is located at `/vendor/rinvex/fort/config/config.php` by default, but after publishing this package's configuration files via `php artisan vendor:publish --tag="config"` it will be located at `config/rinvex.fort.php`, which contains several well documented options for tweaking the behavior of the authentication services.
 
-At its core, Laravel's authentication facilities are made up of "guards" and "providers". Guards define how users are authenticated for each request. For example, Laravel ships with a `session` guard which maintains state using session storage and cookies.
+At its core, Laravel's authentication facilities are made up of "guards" and "providers". Guards define how users are authenticated for each request. For example, Laravel ships with a `session` guard which maintains state using session storage and cookies. **Rinvex Fort** builds upon same functionality keeping the same syntax and API untouched for your convenience.
 
-Providers define how users are retrieved from your persistent storage. Laravel ships with support for retrieving users using Eloquent and the database query builder. However, you are free to define additional providers as needed for your application.
+Providers define how users are retrieved from your persistent storage. Laravel ships with support for retrieving users using Eloquent and the database query builder. However, you are free to define additional providers as needed for your application. Again, it's all part of **Rinvex Fort** by default.
 
 Don't worry if this all sounds confusing now! Many applications will never need to modify the default authentication configuration.
 
-<a name="introduction-database-considerations"></a>
-### Database Considerations
 
-By default, Laravel includes an `App\User` [Eloquent model](/docs/{{version}}/eloquent) in your `app` directory. This model may be used with the default Eloquent authentication driver. If your application is not using Eloquent, you may use the `database` authentication driver which uses the Laravel query builder.
-
-When building the database schema for the `App\User` model, make sure the password column is at least 60 characters in length. Maintaining the default string column length of 255 characters would be a good choice.
-
-Also, you should verify that your `users` (or equivalent) table contains a nullable, string `remember_token` column of 100 characters. This column will be used to store a token for users that select the "remember me" option when logging into your application.
-
-<a name="authentication-quickstart"></a>
 ## Authentication Quickstart
 
-Laravel ships with several pre-built authentication controllers, which are located in the `App\Http\Controllers\Auth` namespace. The `RegisterController` handles new user registration, the `LoginController` handles authentication, the `ForgotPasswordController` handles e-mailing links for resetting passwords, and the `ResetPasswordController` contains the logic to reset passwords. Each of these controllers uses a trait to include their necessary methods. For many applications, you will not need to modify these controllers at all.
+By default, **Rinvex Fort** includes [Eloquent](https://laravel.com/docs/5.3/eloquent) models required for manipulating users, roles, abilities, and persistence which exists under the `Rinvex\Fort\Models` namespace. These models are used with the Eloquent authentication driver.
 
-<a name="included-routing"></a>
+**Rinvex Fort** ships with several pre-built authentication controllers, which are located in the `Rinvex\Fort\Http\Controllers` namespace. The `AuthenticationController` handles authentication and new user registration, the `ResetterController` handles e-mailing links for resetting passwords and contains the logic to reset passwords as well, `VerificationController` handles email & phone verification processes, `AccountController` contains the logic of manipulating user accounts, `SocialAuthenticationController` take care of social authentication, and `FoundationController` is the basic controller that others inherit from.
+
+### Database
+
+While **Rinvex Fort** ships with migrations for all database tables schema, you can execute these migrations through `php artisan migrate --path="vendor/rinvex/fort/database/migrations"` or publish them first if you need through `php artisan vendor:publish --tag="migrations"`. You also have the ability to change default table names from your configuration options, but make sure to make these changes before executing these migrations.
+
 ### Routing
 
-Laravel provides a quick way to scaffold all of the routes and views you need for authentication using one simple command:
+All routes are included in `/vendor/rinvex/fort/routes/web.php`, and shipped with all web accessible functionalities by default. For many applications, you will not need to modify these routes at all, but you still can override them in your own application's routes file.
 
-    php artisan make:auth
-
-This command should be used on fresh applications and will install a layout view, registration and login views, as well as routes for all authentication end-points. A `HomeController` will also be generated to handle post-login requests to your application's dashboard.
-
-<a name="included-views"></a>
 ### Views
 
-As mentioned in the previous section, the `php artisan make:auth` command will create all of the views you need for authentication and place them in the `resources/views/auth` directory.
+All required views are shipped with this package in the `/vendor/rinvex/fort/resources/views` directory, and after being published via `php artisan vendor:publish --tag="views"` you can locate them in the `/resources/views/vendor/rinvex/fort` directory.
 
-The `make:auth` command will also create a `resources/views/layouts` directory containing a base layout for your application. All of these views use the Bootstrap CSS framework, but you are free to customize them however you wish.
+All of these views use the Bootstrap CSS framework, but you are free to customize them however you wish.
 
-<a name="included-authenticating"></a>
+### Language Phrases
+
+Like every other resource, all phrases used in this package are shipped in English translation files, located at `/vendor/rinvex/fort/resources/lang/en`, and after publishing it via `php artisan vendor:publish --tag="lang"` you could reach them at `/resources/lang/vendor/rinvex/fort`.
+
 ### Authenticating
 
-Now that you have routes and views setup for the included authentication controllers, you are ready to register and authenticate new users for your application! You may simply access your application in a browser since the authentication controllers already contain the logic (via their traits) to authenticate existing users and store new users in the database.
+Now that you have routes and views setup for the included authentication controllers, you are ready to register and authenticate new users for your application! You may simply access your application in a browser since the authentication controllers already contain the logic to authenticate existing users and store new users in the database.
 
 #### Path Customization
 
-When a user is successfully authenticated, they will be redirected to the `/home` URI. You can customize the post-authentication redirect location by defining a `redirectTo` property on the `LoginController`, `RegisterController`, and `ResetPasswordController`:
-
-    protected $redirectTo = '/';
-
-When a user is not successfully authenticated, they will be automatically redirected back to the login form.
+When a user is successfully authenticated, they will be redirected to the `home` route, so make sure to add a new route named `home` in your application's routes file. When a user is not successfully authenticated, they will be automatically redirected back to the login form.
 
 #### Guard Customization
 
-You may also customize the "guard" that is used to authenticate and register users. To get started, define a `guard` method on your `LoginController`, `RegisterController`, and `ResetPasswordController`. The method should return a guard instance:
+You may also customize the "guard" that is used to authenticate and register users. To get started, define a `guard` property on any of your controllers. The property should contain the guard name:
 
-    use Illuminate\Support\Facades\Auth;
-
-    protected function guard()
-    {
-        return Auth::guard('guard-name');
-    }
+    protected $guard = 'auth';
 
 #### Validation / Storage Customization
 
@@ -92,7 +102,6 @@ The `validator` method of the `RegisterController` contains the validation rules
 
 The `create` method of the `RegisterController` is responsible for creating new `App\User` records in your database using the [Eloquent ORM](/docs/{{version}}/eloquent). You are free to modify this method according to the needs of your database.
 
-<a name="retrieving-the-authenticated-user"></a>
 ### Retrieving The Authenticated User
 
 You may access the authenticated user via the `Auth` facade:
@@ -133,9 +142,8 @@ To determine if the user is already logged into your application, you may use th
         // The user is logged in...
     }
 
-> {tip} Even though it is possible to determine if a user is authenticated using the `check` method, you will typically use a middleware to verify that the user is authenticated before allowing the user access to certain routes / controllers. To learn more about this, check out the documentation on [protecting routes](/docs/{{version}}/authentication#protecting-routes).
+> Even though it is possible to determine if a user is authenticated using the `check` method, you will typically use a middleware to verify that the user is authenticated before allowing the user access to certain routes / controllers. To learn more about this, check out the documentation on [protecting routes](/docs/{{version}}/authentication#protecting-routes).
 
-<a name="protecting-routes"></a>
 ### Protecting Routes
 
 [Route middleware](/docs/{{version}}/middleware) can be used to only allow authenticated users to access a given route. Laravel ships with an `auth` middleware, which is defined at `Illuminate\Auth\Middleware\Authenticate`. Since this middleware is already registered in your HTTP kernel, all you need to do is attach the middleware to a route definition:
@@ -160,12 +168,11 @@ When attaching the `auth` middleware to a route, you may also specify which guar
         $this->middleware('auth:api');
     }
 
-<a name="login-throttling"></a>
 ### Login Throttling
 
 If you are using Laravel's built-in `LoginController` class, the `Illuminate\Foundation\Auth\ThrottlesLogins` trait will already be included in your controller. By default, the user will not be able to login for one minute if they fail to provide the correct credentials after several attempts. The throttling is unique to the user's username / e-mail address and their IP address.
 
-<a name="authenticating-users"></a>
+
 ## Manually Authenticating Users
 
 Of course, you are not required to use the authentication controllers included with Laravel. If you choose to remove these controllers, you will need to manage user authentication using the Laravel authentication classes directly. Don't worry, it's a cinch!
@@ -226,7 +233,6 @@ To log users out of your application, you may use the `logout` method on the `Au
 
     Auth::logout();
 
-<a name="remembering-users"></a>
 ### Remembering Users
 
 If you would like to provide "remember me" functionality in your application, you may pass a boolean value as the second argument to the `attempt` method, which will keep the user authenticated indefinitely, or until they manually logout. Of course, your `users` table must include the string `remember_token` column, which will be used to store the "remember me" token.
@@ -235,7 +241,7 @@ If you would like to provide "remember me" functionality in your application, yo
         // The user is being remembered...
     }
 
-> {tip} If you are using the built-in `LoginController` that is shipped with Laravel, the proper logic to "remember" users is already implemented by the traits used by the controller.
+> If you are using the built-in `LoginController` that is shipped with Laravel, the proper logic to "remember" users is already implemented by the traits used by the controller.
 
 If you are "remembering" users, you may use the `viaRemember` method to determine if the user was authenticated using the "remember me" cookie:
 
@@ -243,7 +249,6 @@ If you are "remembering" users, you may use the `viaRemember` method to determin
         //
     }
 
-<a name="other-authentication-methods"></a>
 ### Other Authentication Methods
 
 #### Authenticate A User Instance
@@ -276,7 +281,7 @@ You may use the `once` method to log a user into the application for a single re
         //
     }
 
-<a name="http-basic-authentication"></a>
+
 ## HTTP Basic Authentication
 
 [HTTP Basic Authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) provides a quick way to authenticate users of your application without setting up a dedicated "login" page. To get started, attach the `auth.basic` [middleware](/docs/{{version}}/middleware) to your route. The `auth.basic` middleware is included with the Laravel framework, so you do not need to define it:
@@ -294,7 +299,6 @@ If you are using PHP FastCGI, HTTP Basic authentication may not work correctly o
     RewriteCond %{HTTP:Authorization} ^(.+)$
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
-<a name="stateless-http-basic-authentication"></a>
 ### Stateless HTTP Basic Authentication
 
 You may also use HTTP Basic Authentication without setting a user identifier cookie in the session, which is particularly useful for API authentication. To do so, [define a middleware](/docs/{{version}}/middleware) that calls the `onceBasic` method. If no response is returned by the `onceBasic` method, the request may be passed further into the application:
@@ -327,7 +331,7 @@ Next, [register the route middleware](/docs/{{version}}/middleware#registering-m
         // Only authenticated users may enter...
     })->middleware('auth.basic.once');
 
-<a name="adding-custom-guards"></a>
+
 ## Adding Custom Guards
 
 You may define your own authentication guards using the `extend` method on the `Auth` facade. You should place this call to `provider` within a [service provider](/docs/{{version}}/providers). Since Laravel already ships with an `AuthServiceProvider`, we can place the code in that provider:
@@ -368,7 +372,7 @@ As you can see in the example above, the callback passed to the `extend` method 
         ],
     ],
 
-<a name="adding-custom-user-providers"></a>
+
 ## Adding Custom User Providers
 
 If you are not using a traditional relational database to store your users, you will need to extend Laravel with your own authentication user provider. We will use the `provider` method on the `Auth` facade to define a custom user provider:
@@ -417,7 +421,6 @@ Finally, you may use this provider in your `guards` configuration:
         ],
     ],
 
-<a name="the-user-provider-contract"></a>
 ### The User Provider Contract
 
 The `Illuminate\Contracts\Auth\UserProvider` implementations are only responsible for fetching a `Illuminate\Contracts\Auth\Authenticatable` implementation out of a persistent storage system, such as MySQL, Riak, etc. These two interfaces allow the Laravel authentication mechanisms to continue functioning regardless of how the user data is stored or what type of class is used to represent it.
@@ -448,7 +451,6 @@ The `retrieveByCredentials` method receives the array of credentials passed to t
 
 The `validateCredentials` method should compare the given `$user` with the `$credentials` to authenticate the user. For example, this method should probably use `Hash::check` to compare the value of `$user->getAuthPassword()` to the value of `$credentials['password']`. This method should return `true` or `false` indicating on whether the password is valid.
 
-<a name="the-authenticatable-contract"></a>
 ### The Authenticatable Contract
 
 Now that we have explored each of the methods on the `UserProvider`, let's take a look at the `Authenticatable` contract. Remember, the provider should return implementations of this interface from the `retrieveById` and `retrieveByCredentials` methods:
@@ -470,7 +472,7 @@ Now that we have explored each of the methods on the `UserProvider`, let's take 
 
 This interface is simple. The `getAuthIdentifierName` method should return the name of the "primary key" field of the user and the `getAuthIdentifier` method should return the "primary key" of the user. In a MySQL back-end, again, this would be the auto-incrementing primary key. The `getAuthPassword` should return the user's hashed password. This interface allows the authentication system to work with any User class, regardless of what ORM or storage abstraction layer you are using. By default, Laravel includes a `User` class in the `app` directory which implements this interface, so you may consult this class for an implementation example.
 
-<a name="events"></a>
+
 ## Events
 
 Laravel raises a variety of [events](/docs/{{version}}/events) during the authentication process. You may attach listeners to these events in your `EventServiceProvider`:
