@@ -58,6 +58,22 @@
     php artisan migrate --path="vendor/rinvex/fort/database/migrations"
     ```
 
-5. Done!
+5. Optionally you can publish resources as needed:
+
+    ```shell
+    // Publish migration files
+    php artisan vendor:publish --tag="migrations"
+
+    // Publish configuration files
+    php artisan vendor:publish --tag="config"
+
+    // Publish view files
+    php artisan vendor:publish --tag="views"
+
+    // Publish language files
+    php artisan vendor:publish --tag="lang"
+    ```
+
+6. Done!
     
     **If you can make installation simpler or avoid some steps, please send a PR.**
