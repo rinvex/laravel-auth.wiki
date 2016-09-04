@@ -90,51 +90,73 @@ When a user is successfully authenticated, they will be redirected to the `home`
 
 You may also customize the "guard" that is used to authenticate and register users. To get started, define a `guard` property on any of your controllers. The property should contain the guard name:
 
-    protected $guard = 'auth';
+```php
+protected $guard = 'auth';
+```
 
 #### Broker Customization
 
 You may as well customize the "broker" that is used to reset password and verify email. To get started, define a `broker` property on your `ForgotPasswordController`, `ResetPasswordController`, or `VerifyEmailController`. The property should contain the broker name:
 
-    protected $broker = 'users';
+```php
+protected $broker = 'users';
+```
+
+#### Validation Rules
+
+Most forms has validation rules to check for correct data format, and these rules are stored in [Form Request](https://laravel.com/docs/5.3/validation#authorizing-form-requests) classes as follows:
+
+- **`AccountUpdate`:** handles account update form
+- **`EmailVerification`:** handles email verification process
+- **`PasswordReset`:** contains password reset logic
+- **`PasswordResetRequest`:** handles password reset request
+- **`PhoneVerification`:** contains phone verification logic
+- **`PhoneVerificationRequest`:** handles phone verification request
+- **`TwoFactorPhone`:** takes care of Two-Factor Phone verification
+- **`TwoFactorTotp`:** takes care of Two-Factor TOTP verification
+- **`UserAuthentication`:** handles user authentication processes
+- **`UserRegistration`:** handles user registration form
 
 #### Validation / Storage Customization
 
-To modify the form fields that are required when a new user registers with your application, or to customize how new users are stored into your database, you may modify the `RegisterController` class. This class is responsible for validating and creating new users of your application.
+To modify the form fields that are required when a new user registers with your application, or to customize how new users are stored into your database, you may modify the `RegistrationController` class. This class is responsible for validating and creating new users of your application.
 
-The `validator` method of the `RegisterController` contains the validation rules for new users of the application. You are free to modify this method as you wish.
-
-The `create` method of the `RegisterController` is responsible for creating new `App\User` records in your database using the [Eloquent ORM](/docs/{{version}}/eloquent). You are free to modify this method according to the needs of your database.
+Similarly, you can modify other controllers under the `Rinvex\Fort\Http\Controllers` namespace if needed.
 
 ### Retrieving The Authenticated User
 
 You may access the authenticated user via the `Auth` facade:
 
-    use Illuminate\Support\Facades\Auth;
+```php
+use Illuminate\Support\Facades\Auth;
 
-    $user = Auth::user();
+$user = Auth::user();
+```
 
 Alternatively, once a user is authenticated, you may access the authenticated user via an `Illuminate\Http\Request` instance. Remember, type-hinted classes will automatically be injected into your controller methods:
 
-    <?php
+```php
+<?php
 
-    namespace App\Http\Controllers;
+namespace App\Http\Controllers;
 
-    use Illuminate\Http\Request;
+use Illuminate\Http\Request;
 
-    class ProfileController extends Controller
+class ProfileController extends Controller
+{
+    /**
+     * Update the user's profile.
+     *
+     * @param  Request  $request
+     *
+     * @return \Illuminate\Http\Request
+     */
+    public function update(Request $request)
     {
-        /**
-         * Update the user's profile.
-         *
-         * @param  Request  $request
-         * @return Response
-         */
-        public function update(Request $request)
-        {
-            // $request->user() returns an instance of the authenticated user...
-        }
+        // $request->user() returns an instance of the authenticated user...
     }
+}
+```
 
 #### Determining If The Current User Is Authenticated
 
