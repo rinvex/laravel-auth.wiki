@@ -19,39 +19,27 @@
 - [Events](#events)
 
 
-While this package complies almost in every way with default Laravel authentication techniques, and considered to be fully compatible with the standard API, it provides some extra features on top of it which we'll spot the light on here, but first we must review the core foundation of [Laravel Authentication](https://laravel.com/docs/5.3/authentication).
+While **Rinvex Fort** package complies almost in every way with default Laravel authentication techniques, and considered to be fully compatible with the standard API, it provides some extra features on top of it which we'll spot the light on here, but first we must review the core foundation of [Laravel Authentication](https://laravel.com/docs/5.3/authentication).
 
 
 ## Notes
 
-- This package overrides the default `session` guard with another instance in the **same name**, that's why it's done automatically behind scenes without changing any config or code manually.
-- Also this package overrides the default eloquent user provider with a custom `eloquent` provider, again with the **same name** so it's been replaced implicitly to take effect on default Laravel installations.
+- This package overrides the default `session` guard automatically behind scenes.
+- Also this package overrides the default eloquent user provider `eloquent` implicitly.
 - The new `session` guard shipped with this package checks user's state, if it's moderated then it won't be able to login. Reference: `\Rinvex\Fort\Guards\SessionGuard::login`
 - You've two persistence modes, `single` and `multiple` that you can set in the config options. If it's `single` then users won't be able to login through multiple devices at the same time, since the last login will invalidate all other active sessions.
 - Every login attempt is checked for verified email address, if it's not verified then it fails. Also it checks if Two-Factor authentication is enabled or not, if enabled it will redirect back to Two-Factor authentication form that's required before proceeding.
 
 
-## Features
-
-- **Uses default Laravel authentication mechanisms**
-- Login using username or email
-- Simple registration process
-- Two-Factor Authentication
-- Login throttling
-- Social Authentication via Socialite
-- Time-based One-time Password Authentication
-- SMS based Two-Factor Authentication via Authy/Twilio
-
-
 ## Introduction
 
-> **To get started fast** this package take care of scaffolding your entire authentication system! It's shipped with all basic functionality with required routes, controllers, and other resources ready for usage.
+> **To get started fast** this package take care of scaffolding your entire authentication system! It's shipped with all basic functionality with required routes, controllers, migrations, and other resources ready for usage.
 
-**Rinvex Fort** makes implementing authentication very simple. In fact, almost everything is configured for you out of the box. Configuration file is located at `/vendor/rinvex/fort/config/config.php` by default, but after publishing this package's configuration files via `php artisan vendor:publish --tag="config"` it will be located at `config/rinvex.fort.php`, which contains several well documented options for tweaking the behavior of the authentication services.
+**Rinvex Fort** makes implementing authentication very simple. In fact, almost everything is configured for you out of the box. Configuration file is located at `vendor/rinvex/fort/config/config.php` by default, but after publishing this package's configuration files via `php artisan vendor:publish --tag="config"` it will be located at `config/rinvex.fort.php`, which contains several well documented options for tweaking the behavior of the authentication services.
 
-At its core, Laravel's authentication facilities are made up of "guards" and "providers". Guards define how users are authenticated for each request. For example, Laravel ships with a `session` guard which maintains state using session storage and cookies. **Rinvex Fort** builds upon same functionality keeping the same syntax and API untouched for your convenience.
+At its core, **Rinvex Fort**'s authentication facilities are made up of "guards" and "providers". Guards define how users are authenticated for each request. For example, **Rinvex Fort** ships with a `session` guard which maintains state using session storage and cookies. **Rinvex Fort** is built upon same functionality of vanilla Laravel application keeping the same syntax and API untouched for your convenience.
 
-Providers define how users are retrieved from your persistent storage. Laravel ships with support for retrieving users using Eloquent and the database query builder. However, you are free to define additional providers as needed for your application. Again, it's all part of **Rinvex Fort** by default.
+Providers define how users are retrieved from your persistent storage. **Rinvex Fort** ships with support for retrieving users using Eloquent. However, you are free to define additional providers as needed for your application.
 
 Don't worry if this all sounds confusing now! Many applications will never need to modify the default authentication configuration.
 
@@ -60,7 +48,17 @@ Don't worry if this all sounds confusing now! Many applications will never need 
 
 By default, **Rinvex Fort** includes [Eloquent](https://laravel.com/docs/5.3/eloquent) models required for manipulating users, roles, abilities, and persistence which exists under the `Rinvex\Fort\Models` namespace. These models are used with the Eloquent authentication driver.
 
-**Rinvex Fort** ships with several pre-built authentication controllers, which are located in the `Rinvex\Fort\Http\Controllers` namespace. The `AuthenticationController` handles authentication and new user registration, the `ResetterController` handles e-mailing links for resetting passwords and contains the logic to reset passwords as well, `VerificationController` handles email & phone verification processes, `AccountController` contains the logic of manipulating user accounts, `SocialAuthenticationController` take care of social authentication, and `FoundationController` is the basic controller that others inherit from.
+**Rinvex Fort** ships with several pre-built authentication controllers, which are located in the `Rinvex\Fort\Http\Controllers` namespace. To describe the functionality of each controller follow this list:
+
+- **`AbstractController`:** basic controller that others inherit from
+- **`AuthenticationController`:** handles authentication
+- **`RegisterController`:** handles new user registration
+- **`SocialAuthenticationController`:** take care of social authentication
+- **`AccountController`:** contains the logic of manipulating user accounts
+- **`ForgotPasswordController`:** handles e-mailing links for resetting passwords
+- **`ResetPasswordController`:** contains the logic to reset passwords
+- **`VerifyEmailController`:** handles email verification
+- **`VerifyPhoneController`:** handles phone verification
 
 ### Database
 
@@ -68,17 +66,17 @@ While **Rinvex Fort** ships with migrations for all database tables schema, you 
 
 ### Routing
 
-All routes are included in `/vendor/rinvex/fort/routes/web.php`, and shipped with all web accessible functionalities by default. For many applications, you will not need to modify these routes at all, but you still can override them in your own application's routes file.
+All routes are included in `vendor/rinvex/fort/routes/web.php`, and shipped with all web accessible functionalities by default. For many applications, you will not need to modify these routes at all, but you still can override them in your own application's routes file.
 
 ### Views
 
-All required views are shipped with this package in the `/vendor/rinvex/fort/resources/views` directory, and after being published via `php artisan vendor:publish --tag="views"` you can locate them in the `/resources/views/vendor/rinvex/fort` directory.
+All required views are shipped with this package in the `vendor/rinvex/fort/resources/views` directory, and after being published via `php artisan vendor:publish --tag="views"` you can locate them in the `resources/views/vendor/rinvex/fort` directory.
 
 All of these views use the Bootstrap CSS framework, but you are free to customize them however you wish.
 
 ### Language Phrases
 
-Like every other resource, all phrases used in this package are shipped in English translation files, located at `/vendor/rinvex/fort/resources/lang/en`, and after publishing it via `php artisan vendor:publish --tag="lang"` you could reach them at `/resources/lang/vendor/rinvex/fort`.
+Like every other resource, all phrases used in this package are shipped in English translation files, located at `vendor/rinvex/fort/resources/lang`, and after publishing it via `php artisan vendor:publish --tag="lang"` you could reach them at `resources/lang/vendor/rinvex/fort`.
 
 ### Authenticating
 
@@ -93,6 +91,12 @@ When a user is successfully authenticated, they will be redirected to the `home`
 You may also customize the "guard" that is used to authenticate and register users. To get started, define a `guard` property on any of your controllers. The property should contain the guard name:
 
     protected $guard = 'auth';
+
+#### Broker Customization
+
+You may as well customize the "broker" that is used to reset password and verify email. To get started, define a `broker` property on your `ForgotPasswordController`, `ResetPasswordController`, or `VerifyEmailController`. The property should contain the broker name:
+
+    protected $broker = 'users';
 
 #### Validation / Storage Customization
 
