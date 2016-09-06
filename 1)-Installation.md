@@ -34,6 +34,15 @@
 
     ```php
     // Replace this:
+    'auth' => \Illuminate\Auth\Middleware\Authenticate::class,
+    
+    // With this:
+    'auth' => \Rinvex\Fort\Http\Middleware\Authenticate::class,
+    ```
+
+    In the same file `app/Http/Kernel.php`:
+    ```php
+    // Replace this:
     'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
     
     // With this:
