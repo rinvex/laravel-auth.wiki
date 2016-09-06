@@ -1,5 +1,4 @@
 - [Introduction](#introduction)
-    - [Database Considerations](#introduction-database-considerations)
 - [Authentication Quickstart](#authentication-quickstart)
     - [Routing](#included-routing)
     - [Views](#included-views)
@@ -22,15 +21,6 @@
 While **Rinvex Fort** package complies almost in every way with default Laravel authentication techniques, and considered to be fully compatible with the standard API, it provides some extra features on top of it which we'll spot the light on here, but first we must review the core foundation of [Laravel Authentication](https://laravel.com/docs/5.3/authentication).
 
 
-## Notes
-
-- This package overrides the default `session` guard automatically behind scenes.
-- Also this package overrides the default eloquent user provider `eloquent` implicitly.
-- The new `session` guard shipped with this package checks user's state, if it's moderated then it won't be able to login. Reference: `\Rinvex\Fort\Guards\SessionGuard::login`
-- You've two persistence modes, `single` and `multiple` that you can set in the config options. If it's `single` then users won't be able to login through multiple devices at the same time, since the last login will invalidate all other active sessions.
-- Every login attempt is checked for verified email address, if it's not verified then it fails. Also it checks if Two-Factor authentication is enabled or not, if enabled it will redirect back to Two-Factor authentication form that's required before proceeding.
-
-
 ## Introduction
 
 > **To get started fast** this package take care of scaffolding your entire authentication system! It's shipped with all basic functionality with required routes, controllers, migrations, and other resources ready for usage.
@@ -41,24 +31,41 @@ At its core, **Rinvex Fort**'s authentication facilities are made up of "guards"
 
 Providers define how users are retrieved from your persistent storage. **Rinvex Fort** ships with support for retrieving users using Eloquent. However, you are free to define additional providers as needed for your application.
 
+All user sessions are handled through a precise persistence management system, that give you the ability to specify which mode you'd like to enforce over your application; **single** mode allows users to have only one active session at a time, which means the user can NOT login from multiple devices/clients concurrently, since the last login will invalidate all other active sessions. On the other hand, **multiple** acts just like normal, where users can login from multiple devices/clients at the same time, while keeping their persistence intact.
+
 Don't worry if this all sounds confusing now! Many applications will never need to modify the default authentication configuration.
+
+### Notes
+
+- This package overrides the default `session` guard automatically behind scenes.
+- Also this package overrides the default eloquent user provider `eloquent` implicitly.
+- The new `session` guard shipped with this package checks user's state, if it's moderated then it won't be able to login. Reference: `\Rinvex\Fort\Guards\SessionGuard::login`
+- Every login attempt is checked for verified email address, if it's not verified then it fails. Also it checks if Two-Factor authentication is enabled or not, if enabled it will redirect back to Two-Factor authentication form that's required before proceeding.
 
 
 ## Authentication Quickstart
 
 By default, **Rinvex Fort** includes [Eloquent](https://laravel.com/docs/5.3/eloquent) models required for manipulating users, roles, abilities, and persistence which exists under the `Rinvex\Fort\Models` namespace. These models are used with the Eloquent authentication driver.
 
-**Rinvex Fort** ships with several pre-built authentication controllers, which are located in the `Rinvex\Fort\Http\Controllers` namespace. To describe the functionality of each controller follow this list:
+**Rinvex Fort** ships with several pre-built authentication controllers, which are located in the `Rinvex\Fort\Http\Controllers\Frontend` namespace. To describe the functionality of each controller follow this list:
 
-- **`AbstractController`:** basic controller that others inherit from
-- **`AuthenticationController`:** handles authentication
-- **`RegisterController`:** handles new user registration
-- **`SocialAuthenticationController`:** take care of social authentication
-- **`AccountController`:** contains the logic of manipulating user accounts
-- **`ForgotPasswordController`:** handles e-mailing links for resetting passwords
-- **`ResetPasswordController`:** contains the logic to reset passwords
-- **`VerifyEmailController`:** handles email verification
-- **`VerifyPhoneController`:** handles phone verification
+- **`RegisterController`**: handles new user registration
+- **`AuthenticationController`**: handles authentication
+- **`SocialAuthenticationController`**: take care of social authentication
+- **`ProfileUpdateController`**: contains the logic of updating user account
+- **`ManagePersistenceController`**: manage active sessions and user persistence
+- **`TwoFactorUpdateController`**: contains the logic of Two-Factor options update
+- **`ForgotPasswordController`**: handles reset password requests
+- **`ResetPasswordController`**: take care of password reset process
+- **`EmailVerificationController`**: handles email verification procedure
+- **`PhoneVerificationController`**: handles phone verification procedure
+
+As you can see, all of these controllers handles frontend functionality, while the administrative stuff quitely separated under the `Rinvex\Fort\Http\Controllers\Backend` namespace, as follows:
+
+- **AbilitiesController**: handles abilities management
+- **RolesController**: handles roles management
+- **UsersController**: handles users management
+
 
 ### Database
 
@@ -66,7 +73,7 @@ While **Rinvex Fort** ships with migrations for all database tables schema, you 
 
 ### Routing
 
-All routes are included in `vendor/rinvex/fort/routes/web.php`, and shipped with all web accessible functionalities by default. For many applications, you will not need to modify these routes at all, but you still can override them in your own application's routes file.
+All routes are included in the `vendor/rinvex/fort/routes/` directory, and shipped with all web accessible functionality by default. For many applications, you will not need to modify these routes at all, but you still can override them in your own application's routes file.
 
 ### Views
 
@@ -121,7 +128,7 @@ Most forms has validation rules to check for correct data format, and these rule
 
 To modify the form fields that are required when a new user registers with your application, or to customize how new users are stored into your database, you may modify the `RegistrationController` class. This class is responsible for validating and creating new users of your application.
 
-Similarly, you can modify other controllers under the `Rinvex\Fort\Http\Controllers` namespace if needed.
+Similarly, you can modify other controllers under the `Rinvex\Fort\Http\Controllers\Frontend` namespace if needed.
 
 ### Retrieving The Authenticated User
 
@@ -162,21 +169,25 @@ class ProfileController extends Controller
 
 To determine if the user is already logged into your application, you may use the `check` method on the `Auth` facade, which will return `true` if the user is authenticated:
 
-    use Illuminate\Support\Facades\Auth;
+```php
+use Illuminate\Support\Facades\Auth;
 
-    if (Auth::check()) {
-        // The user is logged in...
-    }
+if (Auth::check()) {
+    // The user is logged in...
+}
+```
 
-> Even though it is possible to determine if a user is authenticated using the `check` method, you will typically use a middleware to verify that the user is authenticated before allowing the user access to certain routes / controllers. To learn more about this, check out the documentation on [protecting routes](/docs/{{version}}/authentication#protecting-routes).
+> Even though it is possible to determine if a user is authenticated using the `check` method, you will typically use a middleware to verify that the user is authenticated before allowing the user access to certain routes / controllers. To learn more about this, check out the documentation on [protecting routes](https://github.com/rinvex/fort/wiki/4)-Authentication#protecting-routes).
 
 ### Protecting Routes
 
-[Route middleware](/docs/{{version}}/middleware) can be used to only allow authenticated users to access a given route. Laravel ships with an `auth` middleware, which is defined at `Illuminate\Auth\Middleware\Authenticate`. Since this middleware is already registered in your HTTP kernel, all you need to do is attach the middleware to a route definition:
+[Route middleware](https://laravel.com/docs/5.3/middleware) can be used to only allow authenticated users to access a given route. Laravel ships with an `auth` middleware, which is defined at `Illuminate\Auth\Middleware\Authenticate`. Since this middleware is already registered in your HTTP kernel, all you need to do is attach the middleware to a route definition:
 
-    Route::get('profile', function() {
-        // Only authenticated users may enter...
-    })->middleware('auth');
+```php
+Route::get('profile', function() {
+    // Only authenticated users may enter...
+})->middleware('auth');
+```
 
 Of course, if you are using [controllers](/docs/{{version}}/controllers), you may call the `middleware` method from the controller's constructor instead of attaching it in the route definition directly:
 
