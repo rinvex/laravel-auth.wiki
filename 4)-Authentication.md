@@ -177,11 +177,11 @@ if (Auth::check()) {
 }
 ```
 
-> Even though it is possible to determine if a user is authenticated using the `check` method, you will typically use a middleware to verify that the user is authenticated before allowing the user access to certain routes / controllers. To learn more about this, check out the documentation on [protecting routes](https://github.com/rinvex/fort/wiki/4)-Authentication#protecting-routes).
+> Even though it is possible to determine if a user is authenticated using the `check` method, you will typically use a middleware to verify that the user is authenticated before allowing the user access to certain routes / controllers. To learn more about this, check out the documentation on [protecting routes](https://github.com/rinvex/fort/wiki/4\)-Authentication#protecting-routes).
 
 ### Protecting Routes
 
-[Route middleware](https://laravel.com/docs/5.3/middleware) can be used to only allow authenticated users to access a given route. Laravel ships with an `auth` middleware, which is defined at `Illuminate\Auth\Middleware\Authenticate`. Since this middleware is already registered in your HTTP kernel, all you need to do is attach the middleware to a route definition:
+[Route middleware](https://laravel.com/docs/5.3/middleware) can be used to only allow authenticated users to access a given route. **Rinvex Fort** ships with an `auth` middleware, which is defined at `Rinvex\Fort\Http\Middleware\Authenticate`. Since this middleware is already registered in your HTTP kernel, all you need to do is attach the middleware to a route definition:
 
 ```php
 Route::get('profile', function() {
@@ -189,58 +189,70 @@ Route::get('profile', function() {
 })->middleware('auth');
 ```
 
-Of course, if you are using [controllers](/docs/{{version}}/controllers), you may call the `middleware` method from the controller's constructor instead of attaching it in the route definition directly:
+Of course, if you are using [controllers](https://laravel.com/docs/5.3/controllers), you may call the `middleware` method from the controller's constructor instead of attaching it in the route definition directly:
 
-    public function __construct()
-    {
-        $this->middleware('auth');
-    }
+```php
+public function __construct()
+{
+    $this->middleware('auth');
+}
+```
 
 #### Specifying A Guard
 
 When attaching the `auth` middleware to a route, you may also specify which guard should be used to authenticate the user. The guard specified should correspond to one of the keys in the `guards` array of your `auth.php` configuration file:
 
-    public function __construct()
-    {
-        $this->middleware('auth:api');
-    }
+```php
+public function __construct()
+{
+    $this->middleware('auth:api');
+}
+```
 
 ### Login Throttling
 
-If you are using Laravel's built-in `LoginController` class, the `Illuminate\Foundation\Auth\ThrottlesLogins` trait will already be included in your controller. By default, the user will not be able to login for one minute if they fail to provide the correct credentials after several attempts. The throttling is unique to the user's username / e-mail address and their IP address.
+If you are using **Rinvex Fort**'s built-in `session` guard, the `Rinvex\Fort\Traits\ThrottlesLogins` trait will already be included and ready for usage. By default, the user will not be able to login for one minute if they fail to provide the correct credentials after several attempts (configurable through `rinvex.fort.throttle` options array). The throttling is unique to the user's username / e-mail address and their IP address.
 
 
 ## Manually Authenticating Users
 
-Of course, you are not required to use the authentication controllers included with Laravel. If you choose to remove these controllers, you will need to manage user authentication using the Laravel authentication classes directly. Don't worry, it's a cinch!
+Of course, you are not required to use the authentication controllers included with **Rinvex Fort**. If you choose to remove these controllers, you will need to manage user authentication using the **Rinvex Fort** authentication classes directly. Don't worry, it's a cinch!
 
-We will access Laravel's authentication services via the `Auth` [facade](/docs/{{version}}/facades), so we'll need to make sure to import the `Auth` facade at the top of the class. Next, let's check out the `attempt` method:
+We will access **Rinvex Fort**'s authentication services via the `Auth` [facade](https://laravel.com/docs/5.3/facades), so we'll need to make sure to import the `Auth` facade at the top of the class. Next, let's check out the `attempt` method:
 
-    <?php
+```php
+<?php
 
-    namespace App\Http\Controllers;
+namespace App\Http\Controllers;
 
-    use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Auth;
 
-    class AuthController extends Controller
+class AuthController extends Controller
+{
+    /**
+     * Handle an authentication attempt.
+     *
+     * @return Response
+     */
+    public function authenticate()
     {
-        /**
-         * Handle an authentication attempt.
-         *
-         * @return Response
-         */
-        public function authenticate()
-        {
-            if (Auth::attempt(['email' => $email, 'password' => $password])) {
-                // Authentication passed...
-                return redirect()->intended('dashboard');
-            }
+        if (Auth::attempt(['email' => $email, 'password' => $password])) {
+            // Authentication passed...
+            return redirect()->intended('dashboard');
         }
     }
+}
+```
 
 The `attempt` method accepts an array of key / value pairs as its first argument. The values in the array will be used to find the user in your database table. So, in the example above, the user will be retrieved by the value of the `email` column. If the user is found, the hashed password stored in the database will be compared with the hashed `password` value passed to the method via the array. If the two hashed passwords match an authenticated session will be started for the user.
 
-The `attempt` method will return `true` if authentication was successful. Otherwise, `false` will be returned.
+The `attempt` method will return a string representing the login attempt result. It could be any of the following statuses:
+
+- static::AUTH_LOCKED_OUT
+- static::AUTH_UNVERIFIED
+- static::AUTH_TWOFACTOR_REQUIRED
+- static::AUTH_VALID
+- static::AUTH_FAILED
 
 The `intended` method on the redirector will redirect the user to the URL they were attempting to access before being intercepted by the authentication middleware. A fallback URI may be given to this method in case the intended destination is not available.
 
