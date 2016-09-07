@@ -534,7 +534,7 @@ interface UserRepositoryContract extends RepositoryContract, CacheableContract
 }
 ```
 
-The `UserRepositoryContract` interface extends [Rinvex Repository](https://github.com/rinvex/repository/wiki/Detailed-Documentation#find)'s `Rinvex\Repository\Contracts\RepositoryContract` interface that defines basic CRUD functionality. The `find` function typically receives a key representing the user, such as an auto-incrementing ID from a MySQL database. The `AuthenticatableContract` implementation matching the ID should be retrieved and returned by the method.
+The `UserRepositoryContract` interface extends [Rinvex Repository](https://github.com/rinvex/repository/wiki/Advanced#find)'s `Rinvex\Repository\Contracts\RepositoryContract` interface that defines basic CRUD functionality. The `find` function typically receives a key representing the user, such as an auto-incrementing ID from a MySQL database. The `AuthenticatableContract` implementation matching the ID should be retrieved and returned by the method.
 
 The `findByEmail` function retrieves a user by their email address.
 
