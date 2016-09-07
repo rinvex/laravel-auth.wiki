@@ -430,7 +430,7 @@ class AuthServiceProvider extends ServiceProvider
         $this->registerPolicies();
 
         Auth::extend('jwt', function ($app, $name, array $config) {
-            // Return an instance of Illuminate\Contracts\Auth\Guard...
+            // Return an instance of Rinvex\Fort\Contracts\GuardContract...
 
             return new JwtGuard(Auth::createUserProvider($config['provider']));
         });
@@ -438,7 +438,7 @@ class AuthServiceProvider extends ServiceProvider
 }
 ```
 
-As you can see in the example above, the callback passed to the `extend` method should return an implementation of `Illuminate\Contracts\Auth\Guard`. This interface contains a few methods you will need to implement to define a custom guard. Once your custom guard has been defined, you may use the guard in the `guards` configuration of your `auth.php` configuration file:
+As you can see in the example above, the callback passed to the `extend` method should return an implementation of `Rinvex\Fort\Contracts\GuardContract`. This interface contains a few methods you will need to implement to define a custom guard. Once your custom guard has been defined, you may use the guard in the `guards` configuration of your `auth.php` configuration file:
 
 ```php
 'guards' => [
@@ -452,7 +452,7 @@ As you can see in the example above, the callback passed to the `extend` method 
 
 ## Adding Custom User Providers
 
-If you are not using a traditional relational database to store your users, you will need to extend Laravel with your own authentication user provider. We will use the `provider` method on the `Auth` facade to define a custom user provider:
+If you are not using a traditional relational database to store your users, you will need to extend **Rinvex Fort** with your own authentication user provider. We will use the `provider` method on the `Auth` facade to define a custom user provider:
 
 ```php
 <?php
@@ -475,7 +475,7 @@ class AuthServiceProvider extends ServiceProvider
         $this->registerPolicies();
 
         Auth::provider('riak', function ($app, array $config) {
-            // Return an instance of Illuminate\Contracts\Auth\UserProvider...
+            // Return an instance of Rinvex\Repository\Contracts\RepositoryContract...
 
             return new RiakUserProvider($app->make('riak.connection'));
         });
@@ -506,42 +506,78 @@ Finally, you may use this provider in your `guards` configuration:
 
 ### The User Provider Contract
 
-The `Illuminate\Contracts\Auth\UserProvider` implementations are only responsible for fetching a `Rinvex\Fort\Contracts\AuthenticatableContract` implementation out of a persistent storage system, such as MySQL, Riak, etc. These two interfaces allow the Laravel authentication mechanisms to continue functioning regardless of how the user data is stored or what type of class is used to represent it.
+The `Rinvex\Fort\Contracts\UserRepositoryContract` implementations are only responsible for fetching a `Rinvex\Fort\Contracts\AuthenticatableContract` implementation out of a persistent storage system, such as MySQL, Riak, etc. These two interfaces allow the **Rinvex Fort** authentication mechanisms to continue functioning regardless of how the user data is stored or what type of class is used to represent it.
 
-Let's take a look at the `Illuminate\Contracts\Auth\UserProvider` contract:
+Let's take a look at the `Rinvex\Fort\Contracts\UserRepositoryContract` interface:
 
 ```php
 <?php
 
-namespace Illuminate\Contracts\Auth;
+namespace Rinvex\Fort\Contracts;
 
-interface UserProvider
+use Rinvex\Repository\Contracts\CacheableContract;
+use Rinvex\Repository\Contracts\RepositoryContract;
+
+interface UserRepositoryContract extends RepositoryContract, CacheableContract
 {
-    public function retrieveById($identifier);
+    public function findByEmail($email);
 
-    public function retrieveByToken($identifier, $token);
+    public function findByUsername($username);
 
-    public function updateRememberToken(Authenticatable $user, $token);
+    public function findByToken($identifier, $token);
 
-    public function retrieveByCredentials(array $credentials);
+    public function findByCredentials(array $credentials);
 
-    public function validateCredentials(Authenticatable $user, array $credentials);
+    public function updateRememberToken(AuthenticatableContract $user, $token);
+
+    public function validateCredentials(AuthenticatableContract $user, array $credentials);
 }
 ```
 
-The `retrieveById` function typically receives a key representing the user, such as an auto-incrementing ID from a MySQL database. The `Authenticatable` implementation matching the ID should be retrieved and returned by the method.
+The `UserRepositoryContract` interface extends [Rinvex Repository](https://github.com/rinvex/repository/wiki/4\)-Detailed-Documentation#find)'s `Rinvex\Repository\Contracts\RepositoryContract` interface that defines basic CRUD functionality. The `find` function typically receives a key representing the user, such as an auto-incrementing ID from a MySQL database. The `AuthenticatableContract` implementation matching the ID should be retrieved and returned by the method.
 
-The `retrieveByToken` function retrieves a user by their unique `$identifier` and "remember me" `$token`, stored in a field `remember_token`. As with the previous method, the `Authenticatable` implementation should be returned.
+The `findByEmail` function retrieves a user by their email address.
+
+The `findByUsername` function retrieves a user by their username.
+
+The `findByToken` function retrieves a user by their unique `$identifier` and "remember me" `$token`, stored in a field `remember_token`. As with the previous method, the `AuthenticatableContract` implementation should be returned.
 
 The `updateRememberToken` method updates the `$user` field `remember_token` with the new `$token`. The new token can be either a fresh token, assigned on a successful "remember me" login attempt, or `null` when the user is logging out.
 
-The `retrieveByCredentials` method receives the array of credentials passed to the `Auth::attempt` method when attempting to sign into an application. The method should then "query" the underlying persistent storage for the user matching those credentials. Typically, this method will run a query with a "where" condition on `$credentials['username']`. The method should then return an implementation of `Authenticatable`. **This method should not attempt to do any password validation or authentication.**
+The `findByCredentials` method receives the array of credentials passed to the `Auth::attempt` method when attempting to sign into an application. The method should then "query" the underlying persistent storage for the user matching those credentials. Typically, this method will run a query with a "where" condition on `$credentials['username']`. The method should then return an implementation of `AuthenticatableContract`. **This method should not attempt to do any password validation or authentication.**
 
 The `validateCredentials` method should compare the given `$user` with the `$credentials` to authenticate the user. For example, this method should probably use `Hash::check` to compare the value of `$user->getAuthPassword()` to the value of `$credentials['password']`. This method should return `true` or `false` indicating on whether the password is valid.
 
-### The Authenticatable Contract
+### The AuthenticatableContract Interface
 
-Now that we have explored each of the methods on the `UserProvider`, let's take a look at the `Authenticatable` contract. Remember, the provider should return implementations of this interface from the `retrieveById` and `retrieveByCredentials` methods:
+Now that we have explored each of the methods on the `UserRepositoryContract`, let's take a look at the `AuthenticatableContract` interface. Remember, the provider should return implementations of this interface from the `find` and `findByCredentials` methods:
+
+```php
+<?php
+
+namespace Rinvex\Fort\Contracts;
+
+use Illuminate\Contracts\Auth\Authenticatable as BaseAuthenticatable;
+
+interface AuthenticatableContract extends BaseAuthenticatable
+{
+    public function getTwoFactor();
+
+    public function getEmailForTwoFactorAuth();
+
+    public function getCountryCodeForTwoFactorAuth();
+
+    public function getPhoneForTwoFactorAuth();
+
+    public function getTwoFactorAttribute($options);
+
+    public function setTwoFactorAttribute(array $options);
+}
+```
+
+#########################
+This interface is simple. The `getAuthIdentifierName` method should return the name of the "primary key" field of the user and the `getAuthIdentifier` method should return the "primary key" of the user. In a MySQL back-end, again, this would be the auto-incrementing primary key. The `getAuthPassword` should return the user's hashed password. This interface allows the authentication system to work with any User class, regardless of what ORM or storage abstraction layer you are using. By default, Laravel includes a `User` class in the `app` directory which implements this interface, so you may consult this class for an implementation example.
+#########################
 
 ```php
 <?php
