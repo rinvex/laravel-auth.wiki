@@ -575,10 +575,10 @@ interface AuthenticatableContract extends BaseAuthenticatable
 }
 ```
 
-#########################
-This interface is simple. The `getAuthIdentifierName` method should return the name of the "primary key" field of the user and the `getAuthIdentifier` method should return the "primary key" of the user. In a MySQL back-end, again, this would be the auto-incrementing primary key. The `getAuthPassword` should return the user's hashed password. This interface allows the authentication system to work with any User class, regardless of what ORM or storage abstraction layer you are using. By default, Laravel includes a `User` class in the `app` directory which implements this interface, so you may consult this class for an implementation example.
-#########################
+This interface is simple. The `getTwoFactor` method should return the Two-Factor options of the user and the `getEmailForTwoFactorAuth` method should return the email address used for Two-Factor authentication of the user. Just like the previous method, the `getCountryCodeForTwoFactorAuth` method should return the country code used for Two-Factor authentication, and the `getPhoneForTwoFactorAuth` method should return the phone number used for Two-Factor authentication. The last two methods of this contract are just an accessor & a mutator for the Two-Factor options field.
 
+
+As you can see above, the `Authenticatable` contract extends the `Illuminate\Contracts\Auth\Authenticatable` contract, so let's give it a quick look:
 ```php
 <?php
 
@@ -600,12 +600,12 @@ interface Authenticatable
 }
 ```
 
-This interface is simple. The `getAuthIdentifierName` method should return the name of the "primary key" field of the user and the `getAuthIdentifier` method should return the "primary key" of the user. In a MySQL back-end, again, this would be the auto-incrementing primary key. The `getAuthPassword` should return the user's hashed password. This interface allows the authentication system to work with any User class, regardless of what ORM or storage abstraction layer you are using. By default, Laravel includes a `User` class in the `app` directory which implements this interface, so you may consult this class for an implementation example.
+This interface is simple. The `getAuthIdentifierName` method should return the name of the "primary key" field of the user and the `getAuthIdentifier` method should return the "primary key" of the user. In a MySQL back-end, again, this would be the auto-incrementing primary key. The `getAuthPassword` should return the user's hashed password. This interface allows the authentication system to work with any User class, regardless of what ORM or storage abstraction layer you are using. By default, **Rinvex Fort** includes a `User` model class in the `vendor/rinvex/fort/src/Models` directory which implements this interface, so you may consult this class for an implementation example.
 
 
 ## Events
 
-Laravel raises a variety of [events](/docs/{{version}}/events) during the authentication process. You may attach listeners to these events in your `EventServiceProvider`:
+**Rinvex Fort** raises a variety of [events](https://laravel.com/docs/5.3/events) during the authentication process. You may attach listeners to these events in your `EventServiceProvider`:
 
 ```php
 /**
