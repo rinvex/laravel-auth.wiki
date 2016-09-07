@@ -258,13 +258,15 @@ The `intended` method on the redirector will redirect the user to the URL they w
 
 #### Specifying Additional Conditions
 
-If you wish, you also may add extra conditions to the authentication query in addition to the user's e-mail and password. For example, we may verify that user is marked as "active":
+If you wish, you also may add extra conditions to the authentication query in addition to the user's e-mail and password. For example, we may verify that user is marked as not "moderated":
 
-    if (Auth::attempt(['email' => $email, 'password' => $password, 'active' => 1])) {
-        // The user is active, not suspended, and exists.
-    }
+```php
+if (Auth::attempt(['email' => $email, 'password' => $password, 'moderated' => 0])) {
+    // The user is not moderated, and exists.
+}
+```
 
-> {note} In these examples, `email` is not a required option, it is merely used as an example. You should use whatever column name corresponds to a "username" in your database.
+> In these examples, `email` is not a required option, it is merely used as an example. You should use whatever column name corresponds to a "username" in your database.
 
 #### Accessing Specific Guard Instances
 
@@ -272,72 +274,89 @@ You may specify which guard instance you would like to utilize using the `guard`
 
 The guard name passed to the `guard` method should correspond to one of the guards configured in your `auth.php` configuration file:
 
-    if (Auth::guard('admin')->attempt($credentials)) {
-        //
-    }
+```php
+if (Auth::guard('admin')->attempt($credentials)) {
+    //
+}
+```
 
 #### Logging Out
 
 To log users out of your application, you may use the `logout` method on the `Auth` facade. This will clear the authentication information in the user's session:
 
+```php
     Auth::logout();
+```
 
 ### Remembering Users
 
 If you would like to provide "remember me" functionality in your application, you may pass a boolean value as the second argument to the `attempt` method, which will keep the user authenticated indefinitely, or until they manually logout. Of course, your `users` table must include the string `remember_token` column, which will be used to store the "remember me" token.
 
-    if (Auth::attempt(['email' => $email, 'password' => $password], $remember)) {
-        // The user is being remembered...
-    }
+```php
+if (Auth::attempt(['email' => $email, 'password' => $password], $remember)) {
+    // The user is being remembered...
+}
+```
 
-> If you are using the built-in `LoginController` that is shipped with Laravel, the proper logic to "remember" users is already implemented by the traits used by the controller.
+> If you are using the built-in `AuthenticationController` that is shipped with **Rinvex Fort**, the proper logic to "remember" users is already implemented by the controller.
 
 If you are "remembering" users, you may use the `viaRemember` method to determine if the user was authenticated using the "remember me" cookie:
 
-    if (Auth::viaRemember()) {
-        //
-    }
+```php
+if (Auth::viaRemember()) {
+    //
+}
+```
 
 ### Other Authentication Methods
 
 #### Authenticate A User Instance
 
-If you need to log an existing user instance into your application, you may call the `login` method with the user instance. The given object must be an implementation of the `Illuminate\Contracts\Auth\Authenticatable` [contract](/docs/{{version}}/contracts). Of course, the `App\User` model included with Laravel already implements this interface:
+If you need to log an existing user instance into your application, you may call the `login` method with the user instance. The given object must be an implementation of the `Rinvex\Fort\Contracts\AuthenticatableContract` [contract](https://laravel.com/docs/5.3/contracts). Of course, the `Rinvex\Fort\Models\User` model included with **Rinvex Fort** already implements this interface:
 
-    Auth::login($user);
+```php
+Auth::login($user);
 
-    // Login and "remember" the given user...
-    Auth::login($user, true);
+// Login and "remember" the given user...
+Auth::login($user, true);
+```
 
 Of course, you may specify the guard instance you would like to use:
 
-    Auth::guard('admin')->login($user);
+```php
+Auth::guard('admin')->login($user);
+```
 
 #### Authenticate A User By ID
 
 To log a user into the application by their ID, you may use the `loginUsingId` method. This method simply accepts the primary key of the user you wish to authenticate:
 
-    Auth::loginUsingId(1);
+```php
+Auth::loginUsingId(1);
 
-    // Login and "remember" the given user...
-    Auth::loginUsingId(1, true);
+// Login and "remember" the given user...
+Auth::loginUsingId(1, true);
+```
 
 #### Authenticate A User Once
 
-You may use the `once` method to log a user into the application for a single request. No sessions or cookies will be utilized, which means this method may be helpful when building a stateless API. The `once` method has the same signature as the `attempt` method:
+You may use the `once` method to log a user into the application for a single request. No sessions or cookies will be utilized, which means this method may be helpful when building a stateless API:
 
-    if (Auth::once($credentials)) {
-        //
-    }
-
+```php
+if (Auth::once($credentials)) {
+    //
+}
+```
 
 ## HTTP Basic Authentication
 
-[HTTP Basic Authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) provides a quick way to authenticate users of your application without setting up a dedicated "login" page. To get started, attach the `auth.basic` [middleware](/docs/{{version}}/middleware) to your route. The `auth.basic` middleware is included with the Laravel framework, so you do not need to define it:
+[HTTP Basic Authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) provides a quick way to authenticate users of your application without setting up a dedicated "login" page. To get started, attach the `auth.basic` [middleware](https://laravel.com/docs/5.3/middleware) to your route. The `auth.basic` middleware is included with the Laravel framework, so you do not need to define it:
 
-    Route::get('profile', function() {
-        // Only authenticated users may enter...
-    })->middleware('auth.basic');
+```php
+Route::get('profile', function() {
+    // Only authenticated users may enter...
+})->middleware('auth.basic');
+```
 
 Once the middleware has been attached to the route, you will automatically be prompted for credentials when accessing the route in your browser. By default, the `auth.basic` middleware will use the `email` column on the user record as the "username".
 
@@ -345,150 +364,170 @@ Once the middleware has been attached to the route, you will automatically be pr
 
 If you are using PHP FastCGI, HTTP Basic authentication may not work correctly out of the box. The following lines should be added to your `.htaccess` file:
 
-    RewriteCond %{HTTP:Authorization} ^(.+)$
-    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+```
+RewriteCond %{HTTP:Authorization} ^(.+)$
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+```
 
 ### Stateless HTTP Basic Authentication
 
-You may also use HTTP Basic Authentication without setting a user identifier cookie in the session, which is particularly useful for API authentication. To do so, [define a middleware](/docs/{{version}}/middleware) that calls the `onceBasic` method. If no response is returned by the `onceBasic` method, the request may be passed further into the application:
+You may also use HTTP Basic Authentication without setting a user identifier cookie in the session, which is particularly useful for API authentication. To do so, [define a middleware](https://laravel.com/docs/5.3/middleware) that calls the `onceBasic` method. If no response is returned by the `onceBasic` method, the request may be passed further into the application:
 
-    <?php
+```php
+<?php
 
-    namespace Illuminate\Auth\Middleware;
+namespace Illuminate\Auth\Middleware;
 
-    use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Auth;
 
-    class AuthenticateOnceWithBasicAuth
+class AuthenticateOnceWithBasicAuth
+{
+    /**
+     * Handle an incoming request.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @param  \Closure                 $next
+     *
+     * @return mixed
+     */
+    public function handle($request, $next)
     {
-        /**
-         * Handle an incoming request.
-         *
-         * @param  \Illuminate\Http\Request  $request
-         * @param  \Closure  $next
-         * @return mixed
-         */
-        public function handle($request, $next)
-        {
-            return Auth::onceBasic() ?: $next($request);
-        }
-
+        return Auth::onceBasic() ?: $next($request);
     }
+}
+```
 
-Next, [register the route middleware](/docs/{{version}}/middleware#registering-middleware) and attach it to a route:
+Next, [register the route middleware](https://laravel.com/docs/5.3/middleware#registering-middleware) and attach it to a route:
 
-    Route::get('api/user', function() {
-        // Only authenticated users may enter...
-    })->middleware('auth.basic.once');
-
+```php
+Route::get('api/user', function() {
+    // Only authenticated users may enter...
+})->middleware('auth.basic.once');
+```
 
 ## Adding Custom Guards
 
-You may define your own authentication guards using the `extend` method on the `Auth` facade. You should place this call to `provider` within a [service provider](/docs/{{version}}/providers). Since Laravel already ships with an `AuthServiceProvider`, we can place the code in that provider:
+You may define your own authentication guards using the `extend` method on the `Auth` facade. You should place this call to `provider` within a [service provider](https://laravel.com/docs/5.3/providers). Since Laravel already ships with an `AuthServiceProvider`, we can place the code in that provider:
 
-    <?php
+```php
+<?php
 
-    namespace App\Providers;
+namespace App\Providers;
 
-    use App\Services\Auth\JwtGuard;
-    use Illuminate\Support\Facades\Auth;
-    use Illuminate\Support\ServiceProvider;
+use App\Services\Auth\JwtGuard;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\ServiceProvider;
 
-    class AuthServiceProvider extends ServiceProvider
+class AuthServiceProvider extends ServiceProvider
+{
+    /**
+     * Register any application authentication / authorization services.
+     *
+     * @return void
+     */
+    public function boot()
     {
-        /**
-         * Register any application authentication / authorization services.
-         *
-         * @return void
-         */
-        public function boot()
-        {
-            $this->registerPolicies();
+        $this->registerPolicies();
 
-            Auth::extend('jwt', function($app, $name, array $config) {
-                // Return an instance of Illuminate\Contracts\Auth\Guard...
+        Auth::extend('jwt', function ($app, $name, array $config) {
+            // Return an instance of Illuminate\Contracts\Auth\Guard...
 
-                return new JwtGuard(Auth::createUserProvider($config['provider']));
-            });
-        }
+            return new JwtGuard(Auth::createUserProvider($config['provider']));
+        });
     }
+}
+```
 
 As you can see in the example above, the callback passed to the `extend` method should return an implementation of `Illuminate\Contracts\Auth\Guard`. This interface contains a few methods you will need to implement to define a custom guard. Once your custom guard has been defined, you may use the guard in the `guards` configuration of your `auth.php` configuration file:
 
-    'guards' => [
-        'api' => [
-            'driver' => 'jwt',
-            'provider' => 'users',
-        ],
+```php
+'guards' => [
+    'api' => [
+        'driver' => 'jwt',
+        'provider' => 'users',
     ],
+],
+```
 
 
 ## Adding Custom User Providers
 
 If you are not using a traditional relational database to store your users, you will need to extend Laravel with your own authentication user provider. We will use the `provider` method on the `Auth` facade to define a custom user provider:
 
-    <?php
+```php
+<?php
 
-    namespace App\Providers;
+namespace App\Providers;
 
-    use Illuminate\Support\Facades\Auth;
-    use App\Extensions\RiakUserProvider;
-    use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Auth;
+use App\Extensions\RiakUserProvider;
+use Illuminate\Support\ServiceProvider;
 
-    class AuthServiceProvider extends ServiceProvider
+class AuthServiceProvider extends ServiceProvider
+{
+    /**
+     * Register any application authentication / authorization services.
+     *
+     * @return void
+     */
+    public function boot()
     {
-        /**
-         * Register any application authentication / authorization services.
-         *
-         * @return void
-         */
-        public function boot()
-        {
-            $this->registerPolicies();
+        $this->registerPolicies();
 
-            Auth::provider('riak', function($app, array $config) {
-                // Return an instance of Illuminate\Contracts\Auth\UserProvider...
+        Auth::provider('riak', function ($app, array $config) {
+            // Return an instance of Illuminate\Contracts\Auth\UserProvider...
 
-                return new RiakUserProvider($app->make('riak.connection'));
-            });
-        }
+            return new RiakUserProvider($app->make('riak.connection'));
+        });
     }
+}
+```
 
 After you have registered the provider using the `provider` method, you may switch to the new user provider in your `auth.php` configuration file. First, define a `provider` that uses your new driver:
 
-    'providers' => [
-        'users' => [
-            'driver' => 'riak',
-        ],
+```php
+'providers' => [
+    'users' => [
+        'driver' => 'riak',
     ],
+],
+```
 
 Finally, you may use this provider in your `guards` configuration:
 
-    'guards' => [
-        'web' => [
-            'driver' => 'session',
-            'provider' => 'users',
-        ],
+```php
+'guards' => [
+    'web' => [
+        'driver' => 'session',
+        'provider' => 'users',
     ],
+],
+```
 
 ### The User Provider Contract
 
-The `Illuminate\Contracts\Auth\UserProvider` implementations are only responsible for fetching a `Illuminate\Contracts\Auth\Authenticatable` implementation out of a persistent storage system, such as MySQL, Riak, etc. These two interfaces allow the Laravel authentication mechanisms to continue functioning regardless of how the user data is stored or what type of class is used to represent it.
+The `Illuminate\Contracts\Auth\UserProvider` implementations are only responsible for fetching a `Rinvex\Fort\Contracts\AuthenticatableContract` implementation out of a persistent storage system, such as MySQL, Riak, etc. These two interfaces allow the Laravel authentication mechanisms to continue functioning regardless of how the user data is stored or what type of class is used to represent it.
 
 Let's take a look at the `Illuminate\Contracts\Auth\UserProvider` contract:
 
-    <?php
+```php
+<?php
 
-    namespace Illuminate\Contracts\Auth;
+namespace Illuminate\Contracts\Auth;
 
-    interface UserProvider {
+interface UserProvider
+{
+    public function retrieveById($identifier);
 
-        public function retrieveById($identifier);
-        public function retrieveByToken($identifier, $token);
-        public function updateRememberToken(Authenticatable $user, $token);
-        public function retrieveByCredentials(array $credentials);
-        public function validateCredentials(Authenticatable $user, array $credentials);
+    public function retrieveByToken($identifier, $token);
 
-    }
+    public function updateRememberToken(Authenticatable $user, $token);
+
+    public function retrieveByCredentials(array $credentials);
+
+    public function validateCredentials(Authenticatable $user, array $credentials);
+}
+```
 
 The `retrieveById` function typically receives a key representing the user, such as an auto-incrementing ID from a MySQL database. The `Authenticatable` implementation matching the ID should be retrieved and returned by the method.
 
@@ -504,20 +543,26 @@ The `validateCredentials` method should compare the given `$user` with the `$cre
 
 Now that we have explored each of the methods on the `UserProvider`, let's take a look at the `Authenticatable` contract. Remember, the provider should return implementations of this interface from the `retrieveById` and `retrieveByCredentials` methods:
 
-    <?php
+```php
+<?php
 
-    namespace Illuminate\Contracts\Auth;
+namespace Illuminate\Contracts\Auth;
 
-    interface Authenticatable {
+interface Authenticatable
+{
+    public function getAuthIdentifierName();
 
-        public function getAuthIdentifierName();
-        public function getAuthIdentifier();
-        public function getAuthPassword();
-        public function getRememberToken();
-        public function setRememberToken($value);
-        public function getRememberTokenName();
+    public function getAuthIdentifier();
 
-    }
+    public function getAuthPassword();
+
+    public function getRememberToken();
+
+    public function setRememberToken($value);
+
+    public function getRememberTokenName();
+}
+```
 
 This interface is simple. The `getAuthIdentifierName` method should return the name of the "primary key" field of the user and the `getAuthIdentifier` method should return the "primary key" of the user. In a MySQL back-end, again, this would be the auto-incrementing primary key. The `getAuthPassword` should return the user's hashed password. This interface allows the authentication system to work with any User class, regardless of what ORM or storage abstraction layer you are using. By default, Laravel includes a `User` class in the `app` directory which implements this interface, so you may consult this class for an implementation example.
 
@@ -526,29 +571,31 @@ This interface is simple. The `getAuthIdentifierName` method should return the n
 
 Laravel raises a variety of [events](/docs/{{version}}/events) during the authentication process. You may attach listeners to these events in your `EventServiceProvider`:
 
-    /**
-     * The event listener mappings for the application.
-     *
-     * @var array
-     */
-    protected $listen = [
-        'Illuminate\Auth\Events\Attempting' => [
-            'App\Listeners\LogAuthenticationAttempt',
-        ],
-        
-        'Illuminate\Auth\Events\Authenticated' => [
-            'App\Listeners\LogAuthenticated',
-        ],
+```php
+/**
+ * The event listener mappings for the application.
+ *
+ * @var array
+ */
+protected $listen = [
+    'Illuminate\Auth\Events\Attempting' => [
+        'App\Listeners\LogAuthenticationAttempt',
+    ],
 
-        'Illuminate\Auth\Events\Login' => [
-            'App\Listeners\LogSuccessfulLogin',
-        ],
+    'Illuminate\Auth\Events\Authenticated' => [
+        'App\Listeners\LogAuthenticated',
+    ],
 
-        'Illuminate\Auth\Events\Logout' => [
-            'App\Listeners\LogSuccessfulLogout',
-        ],
+    'Illuminate\Auth\Events\Login' => [
+        'App\Listeners\LogSuccessfulLogin',
+    ],
 
-        'Illuminate\Auth\Events\Lockout' => [
-            'App\Listeners\LogLockout',
-        ],
-    ];
+    'Illuminate\Auth\Events\Logout' => [
+        'App\Listeners\LogSuccessfulLogout',
+    ],
+
+    'Illuminate\Auth\Events\Lockout' => [
+        'App\Listeners\LogLockout',
+    ],
+];
+```
