@@ -17,7 +17,7 @@
 
 ## Introduction
 
-In addition to providing [authentication](/docs/{{version}}/authentication) services out of the box, Laravel also provides a simple way to authorize user actions against a given resource. Like authentication, Laravel's approach to authorization is simple, and there are two primary ways of authorizing actions: gates and policies.
+In addition to providing [authentication](https://github.com/rinvex/fort/wiki/Authentication) services out of the box, **Rinvex Fort** also provides a simple way to authorize user actions against a given resource. Like authentication, **Rinvex Fort**'s approach to authorization is simple, and there are two primary ways of authorizing actions: gates and policies.
 
 Think of gates and policies like routes and controllers. Gates provide a simple, Closure based approach to authorization while policies, like controllers, group their logic around a particular model or resource. We'll explore gates first and then examine policies.
 
@@ -69,7 +69,7 @@ if (Gate::forUser($user)->allows('update-post', $post)) {
 
 Policies are classes that organize authorization logic around a particular model or resource. For example, if your application is a blog, you may have a `Post` model and a corresponding `PostPolicy` to authorize user actions such as creating or updating posts.
 
-You may generate a policy using the `make:policy` [artisan command](/docs/{{version}}/artisan). The generated policy will be placed in the `app/Policies` directory. If this directory does not exist in your application, Laravel will create it for you:
+You may generate a policy using the `make:policy` [artisan command](https://laravel.com/docs/5.3/artisan). The generated policy will be placed in the `app/Policies` directory. If this directory does not exist in your application, Laravel will create it for you:
 
 ```shell
 php artisan make:policy PostPolicy
@@ -81,7 +81,7 @@ The `make:policy` command will generate an empty policy class. If you would like
 php artisan make:policy PostPolicy --model=Post
 ```
 
-> All policies are resolved via the Laravel [service container](/docs/{{version}}/container), allowing you to type-hint any needed dependencies in the policy's constructor to have them automatically injected.
+> All policies are resolved via the Laravel [service container](https://laravel.com/docs/5.3/container), allowing you to type-hint any needed dependencies in the policy's constructor to have them automatically injected.
 
 ### Registering Policies
 
