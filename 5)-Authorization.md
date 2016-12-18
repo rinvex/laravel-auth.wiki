@@ -2,6 +2,12 @@
 - [Gates](#gates)
     - [Writing Gates](#writing-gates)
     - [Authorizing Actions](#authorizing-actions-via-gates)
+- [Abilities](#abilities)
+    - [Creating Abilities](#creating-abilities)
+    - [Granting and Revoking Abilities](#granting-and-revoking-abilities)
+- [Roles](#roles)
+    - [Creating Roles](#creating-roles)
+    - [Assigning and Removing Roles](#assigning-and-removing-roles)
 - [Creating Policies](#creating-policies)
     - [Generating Policies](#generating-policies)
     - [Registering Policies](#registering-policies)
@@ -17,11 +23,17 @@
 
 ## Introduction
 
-In addition to providing [authentication](https://github.com/rinvex/fort/wiki/4\)-Authentication) services out of the box, **Rinvex Fort** also provides a simple way to authorize user actions against a given resource. Like authentication, **Rinvex Fort**'s approach to authorization is simple, and there are two primary ways of authorizing actions: gates and policies.
+In addition to providing [authentication](https://github.com/rinvex/fort/wiki/4\)-Authentication) services out of the box, **Rinvex Fort** also provides a simple way to authorize user actions against a given resource. Like authentication, **Rinvex Fort**'s approach to authorization is simple, and there are two primary ways of authorizing actions: gates and policies, which is utilized to afford you with two convenient features: abilities and roles.
 
 Think of gates and policies like routes and controllers. Gates provide a simple, Closure based approach to authorization while policies, like controllers, group their logic around a particular model or resource. We'll explore gates first and then examine policies.
 
 You do not need to choose between exclusively using gates or exclusively using policies when building an application. Most applications will most likely contain a mixture of gates and policies, and that is perfectly fine! Gates are most applicable to actions which are not related to any model or resource, such as viewing an administrator dashboard. In contrast, policies should be used when you wish to authorize an action for a particular model or resource.
+
+For more convenience, **Rinvex Fort** store roles, abilities, in addition to users in the database. built on top of Laravel's authorization layer utilizing gates and policies, so you can use the same methods and features, while maintaining the abilities and related stuff using the database dynamically.
+
+Think of abilities as the defined permissions for certain gates, you can create new abilities and grant or revoke these abilities to or from resources. By default both users and roles can be granted abilities, and revoked from it granularly. Also think of roles as groups or containers of abilities, you can grant or revoke specific abilities to or from specific role, which could be later assigned to users.
+
+So here's how it works, abilities are the core building block of the dynamic authorization layer, and it's made of gate definitions which is stored in the database for flexibility and dynamic management. These abilities could be granted or revoked from both users and roles by default. A user can be assigned to a specific role, and could be granted also specific individual abilities, and the most strict ability will take effect regardless it's attached to the assigned role, or directly to the user.
 
 ## Gates
 
@@ -70,6 +82,20 @@ if (Gate::forUser($user)->denies('update-post', $post)) {
     // The user can't update the post...
 }
 ```
+
+## Abilities
+
+### Creating abilities
+
+Abilities are easily managed, and you can apply any CRUD functionality on it as you wish. **Rinvex Fort** is shipped with all the required models, repositories, controllers, views, commands, and other stuff to make your development life easier. Here's few examples on how to control abilities:
+
+```php
+
+```
+
+### Granting and Revoking Abilities
+
+
 
 ## Creating Policies
 
