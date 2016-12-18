@@ -9,7 +9,7 @@
 
 Most web applications provide a way for users to reset their forgotten passwords. Rather than forcing you to re-implement this on each application, **Rinvex Fort** provides convenient methods for sending password reminders and performing password resets.
 
-> **Note:** Before using the password reset features of **Rinvex Fort**, your user must use the `Illuminate\Notifications\Notifiable` trait.
+> **Note:** Before using the password reset features of **Rinvex Fort**, your user must use the `Illuminate\Notifications\Notifiable` trait. It's already used by default for the shipped `Rinvex\Fort\Models\User` model.
 
 ## Database Considerations
 
