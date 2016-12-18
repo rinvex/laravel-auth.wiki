@@ -102,6 +102,35 @@ $ability = [
 app('rinvex.fort.ability')->create($ability);
 ```
 
+And now the policy definition could be as simple as normal closures, here's an example:
+
+```php
+<?php
+
+namespace App\Policies;
+
+use Rinvex\Fort\Models\User;
+use Illuminate\Auth\Access\HandlesAuthorization;
+
+class ItemPolicy
+{
+    use HandlesAuthorization;
+
+    /**
+     * Determine whether the user can update items.
+     *
+     * @param string                   $ability
+     * @param \Rinvex\Fort\Models\User $user
+     *
+     * @return bool
+     */
+    public function update($ability, User $user)
+    {
+        return $user->allAbilities->pluck('slug')->contains($ability);
+    }
+}
+```
+
 > **Note:** since **Rinvex Fort** utilizes the power of [**Rinvex Repository**](https://github.com/rinvex/repository/), you get all the it's awesome functionality out of the box. Check it out for further details.
 
 ### Granting and Revoking Abilities
@@ -436,7 +465,7 @@ public function create(Request $request)
 
 When writing Blade templates, you may wish to display a portion of the page only if the user is authorized to perform a given action. For example, you may wish to show an update form for a blog post only if the user can actually update the post. In this situation, you may use the `@can` and `@cannot` family of directives:
 
-```php
+```blade
 @can('update', $post)
     <!-- The Current User Can Update The Post -->
 @elsecan('create', $post)
@@ -452,7 +481,7 @@ When writing Blade templates, you may wish to display a portion of the page only
 
 These directives are convenient shortcuts for writing `@if` and `@unless` statements. The `@can` and `@cannot` statements above respectively translate to the following statements:
 
-```php
+```blade
 @if (Auth::user()->can('update', $post))
     <!-- The Current User Can Update The Post -->
 @endif
@@ -466,7 +495,7 @@ These directives are convenient shortcuts for writing `@if` and `@unless` statem
 
 Like most of the other authorization methods, you may pass a class name to the `@can` and `@cannot` directives if the action does not require a model instance:
 
-```php
+```blade
 @can('create', Post::class)
     <!-- The Current User Can Create Posts -->
 @endcan
