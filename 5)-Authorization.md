@@ -247,7 +247,9 @@ The `make:policy` command will generate an empty policy class. If you would like
 php artisan make:policy PostPolicy --model=Post
 ```
 
-> All policies are resolved via the Laravel [service container](https://laravel.com/docs/5.3/container), allowing you to type-hint any needed dependencies in the policy's constructor to have them automatically injected.
+> **Notes:** 
+> - All policies are resolved via the Laravel [service container](https://laravel.com/docs/5.3/container), allowing you to type-hint any needed dependencies in the policy's constructor to have them automatically injected.
+> - You don't have to write your own policies, since **Rinvex Fort** is shipped with the appropriate tools to make it an easy and dynamic process without the need to write any code or register any classes, but this feature explained here just in case you need to build custom complex logic around the authorization layer.
 
 ### Registering Policies
 
@@ -301,8 +303,8 @@ The `update` method will receive a `User` and a `Post` instance as its arguments
 
 namespace App\Policies;
 
-use App\User;
-use App\Post;
+use Rinvex\Fort\Models\User;
+use Rinvex\Fort\Models\Post;
 
 class PostPolicy
 {
