@@ -21,7 +21,7 @@ In addition to providing [authentication](https://github.com/rinvex/fort/wiki/4\
 
 Think of gates and policies like routes and controllers. Gates provide a simple, Closure based approach to authorization while policies, like controllers, group their logic around a particular model or resource. We'll explore gates first and then examine policies.
 
-It is important to not view gates and policies as mutually exclusive for your application. Most applications will most likely contain a mixture of gates and policies, and that is perfectly fine! Gates are most applicable to actions which are not related to any model or resource, such as viewing an administrator dashboard. In contrast, policies should be used when you wish to authorize an action for a particular model or resource.
+You do not need to choose between exclusively using gates or exclusively using policies when building an application. Most applications will most likely contain a mixture of gates and policies, and that is perfectly fine! Gates are most applicable to actions which are not related to any model or resource, such as viewing an administrator dashboard. In contrast, policies should be used when you wish to authorize an action for a particular model or resource.
 
 ## Gates
 
@@ -47,11 +47,15 @@ public function boot()
 
 ### Authorizing Actions
 
-To authorize an action using gates, you should use the `allows` method. Note that you are not required to pass the currently authenticated user to the `allows` method. Laravel will automatically take care of passing the user into the gate Closure:
+To authorize an action using gates, you should use the `allows` or `denies` methods. Note that you are not required to pass the currently authenticated user to these methods. Laravel will automatically take care of passing the user into the gate Closure:
 
 ```php
 if (Gate::allows('update-post', $post)) {
     // The current user can update the post...
+}
+
+if (Gate::denies('update-post', $post)) {
+    // The current user can't update the post...
 }
 ```
 
@@ -60,6 +64,10 @@ If you would like to determine if a particular user is authorized to perform an 
 ```php
 if (Gate::forUser($user)->allows('update-post', $post)) {
     // The user can update the post...
+}
+
+if (Gate::forUser($user)->denies('update-post', $post)) {
+    // The user can't update the post...
 }
 ```
 
@@ -192,6 +200,8 @@ public function before($user, $ability)
 }
 ```
 
+If you would like to deny all authorizations for a user you should return `false` from the `before` method. If `null` is returned, the authorization will fall through to the policy method.
+
 ## Authorizing Actions Using Policies
 
 ### Via The User Model
@@ -294,19 +304,23 @@ public function create(Request $request)
 
 ### Via Blade Templates
 
-When writing Blade templates, you may wish to display a portion of the page only if the user is authorized to perform a given action. For example, you may wish to show an update form for a blog post only if the user can actually update the post. In this situation, you may use the `@can` and `@cannot` directives.
+When writing Blade templates, you may wish to display a portion of the page only if the user is authorized to perform a given action. For example, you may wish to show an update form for a blog post only if the user can actually update the post. In this situation, you may use the `@can` and `@cannot` family of directives:
 
 ```php
 @can('update', $post)
     <!-- The Current User Can Update The Post -->
+@elsecan('create', $post)
+    <!-- The Current User Can Create New Post -->
 @endcan
 
 @cannot('update', $post)
     <!-- The Current User Can't Update The Post -->
+@elsecannot('create', $post)
+    <!-- The Current User Can't Create New Post -->
 @endcannot
 ```
 
-These directives are convenient short-cuts for writing `@if` and `@unless` statements. The `@can` and `@cannot` statements above respectively translate to the following statements:
+These directives are convenient shortcuts for writing `@if` and `@unless` statements. The `@can` and `@cannot` statements above respectively translate to the following statements:
 
 ```php
 @if (Auth::user()->can('update', $post))
