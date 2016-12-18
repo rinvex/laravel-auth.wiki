@@ -37,31 +37,38 @@ Don't worry if this all sounds confusing now! Many applications will never need 
 
 ### Notes
 
-- This package overrides the default `session` guard automatically behind scenes.
-- Also this package overrides the default eloquent user provider `eloquent` implicitly.
+- **Rinvex Fort** overrides the default eloquent user provider `eloquent` implicitly.
+- **Rinvex Fort** overrides the default Laravel `session` guard automatically behind scenes.
 - The new `session` guard shipped with this package checks user's state, if it's moderated then it won't be able to login. Reference: `\Rinvex\Fort\Guards\SessionGuard::login`
 - Every login attempt is checked for verified email address, if it's not verified then it fails. Also it checks if Two-Factor authentication is enabled or not, if enabled it will redirect back to Two-Factor authentication form that's required before proceeding.
 
 
-## Authentication Quickstart
+## Database Considerations
 
-By default, **Rinvex Fort** includes [Eloquent](https://laravel.com/docs/5.3/eloquent) models required for manipulating users, roles, abilities, and persistence which exists under the `Rinvex\Fort\Models` namespace. These models are used with the Eloquent authentication driver.
+By default, **Rinvex Fort** includes [Eloquent](https://laravel.com/docs/5.3/eloquent) models required for manipulating users, roles, abilities, and persistence which exists under the `Rinvex\Fort\Models` namespace. These models are used with the Eloquent authentication driver. These models may be used with the default Eloquent authentication driver. If your application is not using Eloquent, you may extend **Rivnex Fort** to support `database` authentication driver which uses the Laravel query builder.
+
+When building the database schema for the `Rinvex\Fort\Models\User` model, make sure the password column is at least 60 characters in length. Maintaining the default string column length of 255 characters would be a good choice.
+
+Also, you should verify that your `users` (or equivalent) table contains a nullable, string `remember_token` column of 100 characters. This column will be used to store a token for users that select the "remember me" option when logging into your application.
+
+
+## Authentication Quickstart
 
 **Rinvex Fort** ships with several pre-built authentication controllers, which are located in the `Rinvex\Fort\Http\Controllers\Frontend` namespace. To describe the functionality of each controller follow this list:
 
-- **`RegisterController`**: handles new user registration
 - **`AuthenticationController`**: handles authentication
+- **`RegistrationController`**: handles new user registration
+- **`PasswordResetController`**: handles reset password process
 - **`SocialAuthenticationController`**: take care of social authentication
-- **`ProfileUpdateController`**: contains the logic of updating user account
-- **`ManagePersistenceController`**: manage active sessions and user persistence
-- **`TwoFactorUpdateController`**: contains the logic of Two-Factor options update
-- **`ForgotPasswordController`**: handles reset password requests
-- **`ResetPasswordController`**: take care of password reset process
+- **`UserSessionsController`**: manage active sessions and user persistence
+- **`UserSettingsController`**: contains the logic of updating user settings
+- **`TwoFactorSettingsController`**: contains the logic of Two-Factor settings
 - **`EmailVerificationController`**: handles email verification procedure
 - **`PhoneVerificationController`**: handles phone verification procedure
 
-As you can see, all of these controllers handles frontend functionality, while the administrative stuff quitely separated under the `Rinvex\Fort\Http\Controllers\Backend` namespace, as follows:
+As you can see, all of these controllers handles frontend functionality, while the administrative stuff quietly separated under the `Rinvex\Fort\Http\Controllers\Backend` namespace, as follows:
 
+- **DashboardController**: Generic backend dashboard
 - **AbilitiesController**: handles abilities management
 - **RolesController**: handles roles management
 - **UsersController**: handles users management
