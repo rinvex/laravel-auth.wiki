@@ -266,11 +266,11 @@ The `attempt` method accepts an array of key / value pairs as its first argument
 
 The `attempt` method will return a string representing the login attempt result. It could be any of the following statuses:
 
-- static::AUTH_LOCKED_OUT
-- static::AUTH_UNVERIFIED
-- static::AUTH_TWOFACTOR_REQUIRED
-- static::AUTH_VALID
-- static::AUTH_FAILED
+- SessionGuard::AUTH_LOCKED_OUT
+- SessionGuard::AUTH_UNVERIFIED
+- SessionGuard::AUTH_TWOFACTOR_REQUIRED
+- SessionGuard::AUTH_VALID
+- SessionGuard::AUTH_FAILED
 
 The `intended` method on the redirector will redirect the user to the URL they were attempting to access before being intercepted by the authentication middleware. A fallback URI may be given to this method in case the intended destination is not available.
 
