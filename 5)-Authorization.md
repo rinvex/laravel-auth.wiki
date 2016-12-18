@@ -188,7 +188,6 @@ $user->assignRoles('paid-customers');
 
 // Remove customers role from the user
 $role = app('rinvex.fort.role')->find(1);
-
 $user->removeRoles($role);
 ```
 
