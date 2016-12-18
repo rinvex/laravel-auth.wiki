@@ -37,8 +37,7 @@ Don't worry if this all sounds confusing now! Many applications will never need 
 
 ### Notes
 
-- **Rinvex Fort** overrides the default eloquent user provider `eloquent` implicitly.
-- **Rinvex Fort** overrides the default Laravel `session` guard automatically behind scenes.
+- **Rinvex Fort** overrides implicitly the default eloquent user provider `eloquent`, the default Laravel `session` guard, and both the `auth` and the `guest` middleware automatically behind scenes.
 - The new `session` guard shipped with this package checks user's state, if it's moderated then it won't be able to login. Reference: `\Rinvex\Fort\Guards\SessionGuard::login`
 - Every login attempt is checked for verified email address, if it's not verified then it fails. Also it checks if Two-Factor authentication is enabled or not, if enabled it will redirect back to Two-Factor authentication form that's required before proceeding.
 
