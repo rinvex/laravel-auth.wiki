@@ -13,7 +13,7 @@ Most web applications provide a way for users to reset their forgotten passwords
 
 ## Database Considerations
 
-Before getting started, note that your `Rinvex\Fort\Modela\User` model included with **Rinvex Fort** implements the `Rinvex\Fort\Contracts\CanResetPasswordContract` contract, and uses the `Rinvex\Fort\Traits\CanResetPassword` trait to include the methods needed to implement the interface.
+Before getting started, note that your `Rinvex\Fort\Models\User` model included with **Rinvex Fort** implements the `Rinvex\Fort\Contracts\CanResetPasswordContract` contract, and uses the `Rinvex\Fort\Traits\CanResetPassword` trait to include the methods needed to implement the interface.
 
 #### Generating The Reset Token Table Migration
 
