@@ -93,6 +93,16 @@ Now that you have routes and views setup for the included authentication control
 
 When a user is successfully authenticated, they will be redirected to the `home` route, so make sure to add a new route named `home` in your application's routes file. When a user is not successfully authenticated, they will be automatically redirected back to the login form.
 
+#### Username Customization
+
+By default, Laravel uses the `email` field for authentication. If you would like to customize this, you may define a `username` method on your `LoginController`:
+```php
+public function username()
+{
+    return 'username';
+}
+```
+
 #### Guard Customization
 
 You may also customize the "guard" that is used to authenticate and register users. To get started, define a `guard` property on any of your controllers. The property should contain the guard name:
@@ -137,7 +147,11 @@ You may access the authenticated user via the `Auth` facade:
 ```php
 use Illuminate\Support\Facades\Auth;
 
+// Get the currently authenticated user...
 $user = Auth::user();
+
+// Get the currently authenticated user's ID...
+$id = Auth::id();
 ```
 
 Alternatively, once a user is authenticated, you may access the authenticated user via an `Illuminate\Http\Request` instance. Remember, type-hinted classes will automatically be injected into your controller methods:
