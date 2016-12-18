@@ -8,6 +8,8 @@
 - [Roles](#roles)
     - [Creating Roles](#creating-roles)
     - [Assigning and Removing Roles](#assigning-and-removing-roles)
+    - [Check Has Role](#check-has-role)
+    - [Check Has Role via Blade](#check-has-role-via-blade)
 - [Creating Policies](#creating-policies)
     - [Generating Policies](#generating-policies)
     - [Registering Policies](#registering-policies)
@@ -87,15 +89,117 @@ if (Gate::forUser($user)->denies('update-post', $post)) {
 
 ### Creating abilities
 
-Abilities are easily managed, and you can apply any CRUD functionality on it as you wish. **Rinvex Fort** is shipped with all the required models, repositories, controllers, views, commands, and other stuff to make your development life easier. Here's few examples on how to control abilities:
+Abilities are easily managed, and you can apply any CRUD functionality on it as you wish. **Rinvex Fort** is shipped with all the required models, repositories, controllers, views, commands, and other stuff to make your development life easier. Here's an example for creating a new ability:
 
 ```php
+$ability = [
+    'action' => 'update',
+    'resource' => 'items',
+    'policy' => 'App\\Policies\\ItemPolicy@update',
+    'title' => 'Can Update Existing Items'
+];
 
+app('rinvex.fort.ability')->create($ability);
 ```
+
+> **Note:** since **Rinvex Fort** utilizes the power of [**Rinvex Repository**](https://github.com/rinvex/repository/), you get all the it's awesome functionality out of the box. Check it out for further details.
 
 ### Granting and Revoking Abilities
 
+```php
+// Find role with ID: 1
+$role = app('rinvex.fort.role')->find(1);
 
+// Grant the role items update ability
+$role->grantAbilityTo('update', 'items');
+
+// Revoke items update ability from the role
+$role->revokeAbilityTo('update', 'items');
+```
+
+Similarly you can grant or revoke abilities from users, the same way. Both roles and users use `\Rinvex\Fort\Traits\HasAbilities` trait. With very granular control, and high flexibility you can assign or revoke abilities to or from resources with ease. You even can use **`*`** wildcard to grant all abilities to a specific resource, like follows:
+
+```php
+$role->grantAbilityTo('*', 'items');
+```
+
+The role has now all abilities over that `items` resource, which means it can perform any kind of actions upon. Similarly you can grant specific ability for all resources, like follows:
+
+
+```php
+$role->grantAbilityTo('update', '*');
+```
+
+As you may have thought, the role in this case able to only perform update action to all resources without restrictions, but won't be able to create new ones or delete them.
+
+## Roles
+
+### Creating Roles
+
+As easy as abilities, roles are easily managed too. **Rinvex Fort** already shipped with all the required models, repositories, controllers, views, commands, and other stuff to make your development life easier. Here's an example for creating a new role:
+
+```php
+$role = [
+    'slug' => 'paid-customers',
+    'title' => 'Paid Customers',
+    'description' => 'Default role for paid customers.'
+];
+
+app('rinvex.fort.role')->create($role);
+```
+
+### Assigning and Removing Roles
+
+```php
+// Find user with ID: 1
+$user = app('rinvex.fort.user')->find(1);
+
+// Assign user to customers role
+$user->assignRoles('paid-customers');
+
+// Remove customers role from the user
+$role = app('rinvex.fort.role')->find(1);
+
+$user->removeRoles($role);
+```
+
+Role assigning or removing process is smart enough to distinguish the passed argument, you can pass role's slug as string, `Role` model object, array of slugs, or even a collection, it will determine what it is automatically and behave accordingly.
+
+### Check Has Role
+
+As follows you will see how to check if a user has roles:
+
+```php
+// Find user with ID: 1
+$user = app('rinvex.fort.user')->find(1);
+
+// Check if the user has customers role
+$user->hasRole('paid-customers');
+
+// Check if the user has customers role (Alias)
+$user->hasAnyRole('paid-customers');
+
+// Check if the user has all customers, and premium roles
+$user->hasAllRoles(['paid-customers', 'premium']);
+```
+
+Both `hasRole` and `hasAllRoles` methods can accept variety of inputs, such as: 1) single role slug; 2) single role id; 3) single role model; 4) role collection; 5) array of role slugs; 6) array of role ids; **Rinvex Fort** is smart enough to recognize and deal with whatever inputs in these methods.
+
+### Check Has Role via Blade
+
+When writing Blade templates, you may wish to display a portion of the page only if the user has specific role. For example, you may wish to show an update form for blog posts only if the user can actually moderate or administer posts. In this situation, you may use the `@role`, `@hasrole`, `@hasanyrole`, and `@hasallroles` family of directives:
+
+```php
+@role('administrator')
+    <!-- The Current User Can Administer Posts -->
+@endrole
+
+@hasallroles(['writer', 'editor'])
+    <!-- The Current User Can write and edit Posts -->
+@endrole
+```
+
+> **Note:** `@role`, `@hasrole`, and `@hasanyrole` are all aliases for each others.
 
 ## Creating Policies
 
