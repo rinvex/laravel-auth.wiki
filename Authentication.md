@@ -1,4 +1,5 @@
 - [Introduction](#introduction)
+- [Database Considerations](#database-considerations)
 - [Authentication Quickstart](#authentication-quickstart)
     - [Routing](#included-routing)
     - [Views](#included-views)
