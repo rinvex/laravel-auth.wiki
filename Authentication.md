@@ -96,19 +96,13 @@ Like every other resource, all phrases used in this package are shipped in Engli
 
 Now that you have routes and views setup for the included authentication controllers, you are ready to register and authenticate new users for your application! You may simply access your application in a browser since the authentication controllers already contain the logic to authenticate existing users and store new users in the database.
 
-#### Path Customization
+#### Home Route Customization
 
 When a user is successfully authenticated, they will be redirected to the `home` route, so make sure to add a new route named `home` in your application's routes file. When a user is not successfully authenticated, they will be automatically redirected back to the login form.
 
 #### Username Customization
 
-By default, Laravel uses the `email` field for authentication. If you would like to customize this, you may define a `username` method on your `LoginController`:
-```php
-public function username()
-{
-    return 'username';
-}
-```
+By default, **Rinvex Fort** can identify the login field type whether it's `email` or `username`, use that field for authentication, and behave accordingly. 
 
 #### Guard Customization
 
@@ -120,7 +114,7 @@ protected $guard = 'auth';
 
 #### Broker Customization
 
-You may as well customize the "broker" that is used to reset password and verify email. To get started, define a `broker` property on your `ForgotPasswordController`, `ResetPasswordController`, or `VerifyEmailController`. The property should contain the broker name:
+You may as well customize the "broker" that is used to reset password and verify email. To get started, define a `broker` property on your `PasswordResetController`, or `EmailVerificationController`. The property should contain the broker name:
 
 ```php
 protected $broker = 'users';
@@ -128,24 +122,28 @@ protected $broker = 'users';
 
 #### Validation Rules
 
-Most forms has validation rules to check for correct data format, and these rules are stored in [Form Request](https://laravel.com/docs/5.3/validation#authorizing-form-requests) classes as follows:
+Almost all frontend forms has validation rules to check for correct data format, and these rules are stored in [Form Request](https://laravel.com/docs/5.3/validation#authorizing-form-requests) classes as follows:
 
-- **`AccountUpdate`:** handles account update form
-- **`EmailVerification`:** handles email verification process
-- **`PasswordReset`:** contains password reset logic
 - **`PasswordResetRequest`:** handles password reset request
-- **`PhoneVerification`:** contains phone verification logic
+- **`PasswordResetSendRequest`:** contains password reset logic
+- **`EmailVerificationRequest`:** handles email verification process
+- **`PhoneVerificationSendRequest`:** contains phone verification logic
 - **`PhoneVerificationRequest`:** handles phone verification request
-- **`TwoFactorPhone`:** takes care of Two-Factor Phone verification
-- **`TwoFactorTotp`:** takes care of Two-Factor TOTP verification
-- **`UserAuthentication`:** handles user authentication processes
-- **`UserRegistration`:** handles user registration form
+- **`TwoFactorPhoneUpdateRequest`:** takes care of Two-Factor Phone verification
+- **`TwoFactorTotpUpdateRequest`:** takes care of Two-Factor TOTP verification
+- **`UserAuthenticationRequest`:** handles user authentication processes
+- **`UserRegistrationRequest`:** handles user registration form
+- **`UserSettingsUpdateRequest`:** handles account update form
+
+Similarly, you can find the backend validation rules under the `Rinvex\Fort\Http\Requests\Backend` namespace if needed.
 
 #### Validation / Storage Customization
 
 To modify the form fields that are required when a new user registers with your application, or to customize how new users are stored into your database, you may modify the `RegistrationController` class. This class is responsible for validating and creating new users of your application.
 
 Similarly, you can modify other controllers under the `Rinvex\Fort\Http\Controllers\Frontend` namespace if needed.
+
+The `processRegisteration` method of the `RegistrationController` is responsible for creating new `Rinvex\Fort\Models\User` records in your database using the [Eloquent ORM](https://laravel.com/docs/5.3/eloquent). You are free to modify this method according to the needs of your database.
 
 ### Retrieving The Authenticated User
 
