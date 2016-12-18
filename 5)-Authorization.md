@@ -189,7 +189,7 @@ Both `hasRole` and `hasAllRoles` methods can accept variety of inputs, such as: 
 
 When writing Blade templates, you may wish to display a portion of the page only if the user has specific role. For example, you may wish to show an update form for blog posts only if the user can actually moderate or administer posts. In this situation, you may use the `@role`, `@hasrole`, `@hasanyrole`, and `@hasallroles` family of directives:
 
-```php
+```blade
 @role('administrator')
     <!-- The Current User Can Administer Posts -->
 @endrole
