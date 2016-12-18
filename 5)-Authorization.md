@@ -17,7 +17,7 @@
 
 ## Introduction
 
-In addition to providing [authentication](https://github.com/rinvex/fort/wiki/Authentication) services out of the box, **Rinvex Fort** also provides a simple way to authorize user actions against a given resource. Like authentication, **Rinvex Fort**'s approach to authorization is simple, and there are two primary ways of authorizing actions: gates and policies.
+In addition to providing [authentication](https://github.com/rinvex/fort/wiki/4\)-Authentication) services out of the box, **Rinvex Fort** also provides a simple way to authorize user actions against a given resource. Like authentication, **Rinvex Fort**'s approach to authorization is simple, and there are two primary ways of authorizing actions: gates and policies.
 
 Think of gates and policies like routes and controllers. Gates provide a simple, Closure based approach to authorization while policies, like controllers, group their logic around a particular model or resource. We'll explore gates first and then examine policies.
 
