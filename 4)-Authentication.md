@@ -96,9 +96,7 @@ Like every other resource, all phrases used in this package are shipped in Engli
 
 Now that you have routes and views setup for the included authentication controllers, you are ready to register and authenticate new users for your application! You may simply access your application in a browser since the authentication controllers already contain the logic to authenticate existing users and store new users in the database.
 
-#### Home Route Customization
-
-When a user is successfully authenticated, they will be redirected to the `home` route, so make sure to add a new route named `home` in your application's routes file. When a user is not successfully authenticated, they will be automatically redirected back to the login form.
+When a user is successfully authenticated, they will be redirected to `/`, while if a user is not successfully authenticated, they will be automatically redirected back to the login form.
 
 #### Username Customization
 
