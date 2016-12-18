@@ -538,13 +538,9 @@ use Rinvex\Repository\Contracts\RepositoryContract;
 
 interface UserRepositoryContract extends RepositoryContract, CacheableContract
 {
-    public function findByEmail($email);
-
-    public function findByUsername($username);
-
-    public function findByToken($identifier, $token);
-
     public function findByCredentials(array $credentials);
+
+    public function findByRememberToken($identifier, $token);
 
     public function updateRememberToken(AuthenticatableContract $user, $token);
 
