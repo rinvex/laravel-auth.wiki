@@ -573,20 +573,13 @@ interface AuthenticatableContract extends BaseAuthenticatable
 {
     public function getTwoFactor();
 
-    public function getEmailForTwoFactorAuth();
-
-    public function getCountryCodeForTwoFactorAuth();
-
-    public function getPhoneForTwoFactorAuth();
-
     public function getTwoFactorAttribute($options);
 
     public function setTwoFactorAttribute(array $options);
 }
 ```
 
-This interface is simple. The `getTwoFactor` method should return the Two-Factor options of the user and the `getEmailForTwoFactorAuth` method should return the email address used for Two-Factor authentication of the user. Just like the previous method, the `getCountryCodeForTwoFactorAuth` method should return the country code used for Two-Factor authentication, and the `getPhoneForTwoFactorAuth` method should return the phone number used for Two-Factor authentication. The last two methods of this contract are just an accessor & a mutator for the Two-Factor options field.
-
+This interface is simple. The `getTwoFactor` method should return the Two-Factor options of the user. The other two methods `getTwoFactorAttribute` and `setTwoFactorAttribute` of this contract are just an accessor & a mutator for the Two-Factor options field.
 
 As you can see above, the `Authenticatable` contract extends the `Illuminate\Contracts\Auth\Authenticatable` contract, so let's give it a quick look:
 ```php
