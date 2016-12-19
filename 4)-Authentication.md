@@ -1,5 +1,5 @@
 - [Introduction](#introduction)
-    - [Database Considerations](#database-considerations)
+- [Database Considerations](#database-considerations)
 - [Authentication Quickstart](#authentication-quickstart)
     - [Database](#database)
     - [Routing](#routing)
@@ -55,7 +55,7 @@ Don't worry if this all sounds confusing now! Many applications will never need 
 > - Every login attempt is checked for verified email address, if it's not verified then it fails. Also it checks if Two-Factor authentication is enabled or not, if enabled it will redirect back to Two-Factor authentication form that's required before proceeding.
 
 
-### Database Considerations
+## Database Considerations
 
 By default, **Rinvex Fort** includes [Eloquent](https://laravel.com/docs/5.3/eloquent) models required for manipulating users, roles, abilities, and persistence which exists under the `Rinvex\Fort\Models` namespace. These models are used with the Eloquent authentication driver. These models may be used with the default Eloquent authentication driver. If your application is not using Eloquent, you may extend **Rivnex Fort** to support `database` authentication driver which uses the Laravel query builder.
 
