@@ -1,9 +1,13 @@
+## Table Of Contents
+
 - [Introduction](#introduction)
+- [Usage](#usage)
 - [Database Considerations](#database-considerations)
 - [Routing](#routing)
 - [Views](#views)
-- [After Resetting Passwords](#after-resetting-passwords)
+- [After Verifying Phones](#after-verifying-phones)
 - [Customization](#customization)
+- [Phone Verification Notification Customization](#phone-verification-notification-customization)
 
 ## Introduction
 
@@ -13,7 +17,9 @@ By default, **Rivnex Fort** uses Authy as the two-factor authentication provider
 
 Before enabling two-factor authentication, you should populate the `AUTHY_SECRET` environment variable in your application's `.env` file with the value of your Authy API token.
 
-It's important for not just enterprise applications to have two factor authentication, but all kinds of web applications. Rather than forcing you to re-implement this on each application, **Rinvex Fort** provides convenient methods for sending verification reminders and performing phone verifications.
+It's important for not just enterprise applications to have two factor authentication, but all kinds of web applications. Rather than forcing you to re-implement this on each application, **Rinvex Fort** provides convenient methods for sending verification reminders and performing phone verifications. Phone verification is optional unless the user wants to activate Two-Factor phone authentication, in such case it's required and mandatory.
+
+If the user changed profile's country or phone number, the Two-Factor phone authentication will be automatically disabled, and his previous phone verification will be invalidated, so it's required to verify phone again, and re-enable Two-Factor phone authentication manually.
 
 > **Note:** Before using the phone verification features of **Rinvex Fort**, your user must use the `Illuminate\Notifications\Notifiable` trait. It's already used by default for the shipped `Rinvex\Fort\Models\User` model.
 
