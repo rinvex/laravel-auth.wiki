@@ -1,11 +1,11 @@
 - [Introduction](#introduction)
+    - [Database Considerations](#database-considerations)
 - [Usage](#usage)
-- [Database Considerations](#database-considerations)
 - [Routing](#routing)
 - [Views](#views)
 - [After Verifying Phones](#after-verifying-phones)
 - [Customization](#customization)
-- [Phone Verification Notification Customization](#phone-verification-notification-customization)
+    - [Phone Verification Notification Customization](#phone-verification-notification-customization)
 
 ## Introduction
 
@@ -21,15 +21,15 @@ If the user changed profile's country or phone number, the Two-Factor phone auth
 
 > **Note:** Before using the phone verification features of **Rinvex Fort**, your user must use the `Illuminate\Notifications\Notifiable` trait. It's already used by default for the shipped `Rinvex\Fort\Models\User` model.
 
+### Database Considerations
+
+Before getting started, note that your `Rinvex\Fort\Model\User` model included with **Rinvex Fort** implements the `Rinvex\Fort\Contracts\CanVerifyPhoneContract` contract, and uses the `Rinvex\Fort\Traits\CanVerifyPhone` trait to include the methods needed to implement the interface.
+
 ## Usage
 
 After configuring your `AUTHY_SECRET` environment variable, you should make sure that `twofactor.providers` option of your configuration in `config/rinvex.fort.php` file contains at least `"totp"` entry.
 
 When two-factor authentication is initially enabled on an account, an emergency login token will be displayed to the user which they should store in a secure password manager. This token may be used to login to the application in the event that the user loses their cellphone.
-
-## Database Considerations
-
-Before getting started, note that your `Rinvex\Fort\Model\User` model included with **Rinvex Fort** implements the `Rinvex\Fort\Contracts\CanVerifyPhoneContract` contract, and uses the `Rinvex\Fort\Traits\CanVerifyPhone` trait to include the methods needed to implement the interface.
 
 ## Routing
 
