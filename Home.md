@@ -1,5 +1,3 @@
-## Table Of Contents
-
 - [Features](#features)
 - [Authentication and Authorization](#authentication-and-authorization)
 - [A Sense Of Security](#a-sense-of-security)
