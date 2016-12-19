@@ -12,7 +12,7 @@
     php artisan migrate
     ```
 
-4.**Optionally** you can publish resources as needed:
+4. **Optionally** you can publish resources as needed:
 
     ```shell
     // Publish migration files
@@ -29,5 +29,3 @@
     ```
 
 5. Done!
-    
-    **If you can make installation simpler or avoid some steps, please send a PR.**
