@@ -1,5 +1,5 @@
 - [Introduction](#introduction)
-    - [Database Considerations](#database-considerations)
+- [Database Considerations](#database-considerations)
 - [Routing](#routing)
 - [Views](#views)
 - [After Verifying Emails](#after-verifying-emails)
@@ -17,11 +17,11 @@ If the user changed email address, the previous email verification will be inval
 
 > **Note:** Before using the email verification features of **Rinvex Fort**, your user must use the `Illuminate\Notifications\Notifiable` trait. It's already used by default for the shipped `Rinvex\Fort\Models\User` model.
 
-### Database Considerations
+## Database Considerations
 
 Before getting started, note that your `Rinvex\Fort\Model\User` model included with **Rinvex Fort** implements the `Rinvex\Fort\Contracts\CanVerifyEmailContract` contract, and uses the `Rinvex\Fort\Traits\CanVerifyEmail` trait to include the methods needed to implement the interface.
 
-#### Generating The Email Verification Token Table Migration
+### Generating The Email Verification Token Table Migration
 
 Next, a table must be created to store the email verification tokens. The migration for this table is included with **Rinvex Fort** out of the box, and resides in the `vendor/rinvex/fort/database/migrations` directory. So, all you need to do is run your database migrations:
 
