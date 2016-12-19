@@ -5,7 +5,7 @@
 
 ## Features
 
-- **Default Laravel API**
+- Default Laravel API
 - Multiple login columns
 - Single/Multiple sessions
 - Create Users, Roles, Abilities
