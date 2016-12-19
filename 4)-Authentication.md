@@ -1,21 +1,36 @@
 - [Introduction](#introduction)
-- [Database Considerations](#database-considerations)
+    - [Database Considerations](#database-considerations)
 - [Authentication Quickstart](#authentication-quickstart)
-    - [Routing](#included-routing)
-    - [Views](#included-views)
-    - [Authenticating](#included-authenticating)
+    - [Database](#database)
+    - [Routing](#routing)
+    - [Views](#views)
+    - [Language Phrases](#language-phrases)
+    - [Authenticating](#authenticating)
+        - [Username Identification](#username-identification)
+        - [Guard Customization](#guard-customization)
+        - [Broker Customization](#broker-customization)
+        - [Validation Rules](#validation-rules)
+        - [Validation and Storage Customization](#validation-and-storage-customization)
     - [Retrieving The Authenticated User](#retrieving-the-authenticated-user)
+        - [Determining If The Current User Is Authenticated](#determining-if-the-current-user-is-authenticated)
     - [Protecting Routes](#protecting-routes)
-    - [Login Throttling](#login-throttling)
-- [Manually Authenticating Users](#authenticating-users)
+        - [Specifying A Guard](#specifying-a-guard)
     - [Remembering Users](#remembering-users)
+    - [Login Throttling](#login-throttling)
+    - [Logging Out](#logging-out)
+- [Manually Authenticating Users](#manually-authenticating-users)
+    - [Specifying Additional Conditions](#specifying-additional-conditions)
+    - [Accessing Specific Guard Instances](#accessing-specific-guard-instances)
     - [Other Authentication Methods](#other-authentication-methods)
+        - [Authenticate A User Instance](#authenticate-a-user-instance)
+        - [Authenticate A User By ID](#authenticate-a-user-by-id)
+        - [Authenticate A User Once](#authenticate-a-user-once)
 - [HTTP Basic Authentication](#http-basic-authentication)
     - [Stateless HTTP Basic Authentication](#stateless-http-basic-authentication)
 - [Adding Custom Guards](#adding-custom-guards)
 - [Adding Custom User Providers](#adding-custom-user-providers)
-    - [The User Provider Contract](#the-user-provider-contract)
-    - [The Authenticatable Contract](#the-authenticatable-contract)
+    - [The User Provider Contract](#the user provider contract)
+    - [The AuthenticatableContract Interface](#the-authenticatablecontract-interface)
 
 While **Rinvex Fort** package complies almost in every way with default Laravel authentication techniques, and considered to be fully compatible with the standard API, it provides some extra features on top of it which we'll spot the light on here, but first we must review the core foundation of [Laravel Authentication](https://laravel.com/docs/5.3/authentication).
 
@@ -40,7 +55,7 @@ Don't worry if this all sounds confusing now! Many applications will never need 
 > - Every login attempt is checked for verified email address, if it's not verified then it fails. Also it checks if Two-Factor authentication is enabled or not, if enabled it will redirect back to Two-Factor authentication form that's required before proceeding.
 
 
-## Database Considerations
+### Database Considerations
 
 By default, **Rinvex Fort** includes [Eloquent](https://laravel.com/docs/5.3/eloquent) models required for manipulating users, roles, abilities, and persistence which exists under the `Rinvex\Fort\Models` namespace. These models are used with the Eloquent authentication driver. These models may be used with the default Eloquent authentication driver. If your application is not using Eloquent, you may extend **Rivnex Fort** to support `database` authentication driver which uses the Laravel query builder.
 
@@ -95,11 +110,11 @@ Now that you have routes and views setup for the included authentication control
 
 When a user is successfully authenticated, they will be redirected to `/`, while if a user is not successfully authenticated, they will be automatically redirected back to the login form.
 
-### Username Customization
+#### Username Identification
 
 By default, **Rinvex Fort** can identify the login field type whether it's `email` or `username`, use that field for authentication, and behave accordingly. 
 
-### Guard Customization
+#### Guard Customization
 
 You may also customize the "guard" that is used to authenticate and register users. To get started, define a `guard` property on any of your controllers. The property should contain the guard name:
 
@@ -107,7 +122,7 @@ You may also customize the "guard" that is used to authenticate and register use
 protected $guard = 'auth';
 ```
 
-### Broker Customization
+#### Broker Customization
 
 You may as well customize the "broker" that is used to reset password and verify email. To get started, define a `broker` property on your `PasswordResetController`, or `EmailVerificationController`. The property should contain the broker name:
 
@@ -115,7 +130,7 @@ You may as well customize the "broker" that is used to reset password and verify
 protected $broker = 'users';
 ```
 
-### Validation Rules
+#### Validation Rules
 
 Almost all frontend forms has validation rules to check for correct data format, and these rules are stored in [Form Request](https://laravel.com/docs/5.3/validation#authorizing-form-requests) classes as follows:
 
@@ -132,7 +147,7 @@ Almost all frontend forms has validation rules to check for correct data format,
 
 Similarly, you can find the backend validation rules under the `Rinvex\Fort\Http\Requests\Backend` namespace if needed.
 
-### Validation / Storage Customization
+#### Validation and Storage Customization
 
 To modify the form fields that are required when a new user registers with your application, or to customize how new users are stored into your database, you may modify the `RegistrationController` class. This class is responsible for validating and creating new users of your application.
 
@@ -179,7 +194,7 @@ class ProfileController extends Controller
 }
 ```
 
-### Determining If The Current User Is Authenticated
+#### Determining If The Current User Is Authenticated
 
 To determine if the user is already logged into your application, you may use the `check` method on the `Auth` facade, which will return `true` if the user is authenticated:
 
@@ -212,7 +227,7 @@ public function __construct()
 }
 ```
 
-### Specifying A Guard
+#### Specifying A Guard
 
 When attaching the `auth` middleware to a route, you may also specify which guard should be used to authenticate the user. The guard specified should correspond to one of the keys in the `guards` array of your `auth.php` configuration file:
 
@@ -223,10 +238,37 @@ public function __construct()
 }
 ```
 
+### Remembering Users
+
+If you would like to provide "remember me" functionality in your application, you may pass a boolean value as the second argument to the `attempt` method, which will keep the user authenticated indefinitely, or until they manually logout. Of course, your `users` table must include the string `remember_token` column, which will be used to store the "remember me" token.
+
+```php
+if (Auth::attempt(['email' => $email, 'password' => $password], $remember)) {
+    // The user is being remembered...
+}
+```
+
+> If you are using the built-in `AuthenticationController` that is shipped with **Rinvex Fort**, the proper logic to "remember" users is already implemented by the controller.
+
+If you are "remembering" users, you may use the `viaRemember` method to determine if the user was authenticated using the "remember me" cookie:
+
+```php
+if (Auth::viaRemember()) {
+    //
+}
+```
+
 ### Login Throttling
 
 If you are using **Rinvex Fort**'s built-in `session` guard, the `Rinvex\Fort\Traits\ThrottlesLogins` trait will already be included and ready for usage. By default, the user will not be able to login for one minute if they fail to provide the correct credentials after several attempts (configurable through `rinvex.fort.throttle` options array). The throttling is unique to the user's username / e-mail address and their IP address.
 
+### Logging Out
+
+To log users out of your application, you may use the `logout` method on the `Auth` facade. This will clear the authentication information in the user's session:
+
+```php
+Auth::logout();
+```
 
 ## Manually Authenticating Users
 
@@ -294,34 +336,6 @@ if (Auth::guard('admin')->attempt($credentials)) {
 }
 ```
 
-### Logging Out
-
-To log users out of your application, you may use the `logout` method on the `Auth` facade. This will clear the authentication information in the user's session:
-
-```php
-    Auth::logout();
-```
-
-### Remembering Users
-
-If you would like to provide "remember me" functionality in your application, you may pass a boolean value as the second argument to the `attempt` method, which will keep the user authenticated indefinitely, or until they manually logout. Of course, your `users` table must include the string `remember_token` column, which will be used to store the "remember me" token.
-
-```php
-if (Auth::attempt(['email' => $email, 'password' => $password], $remember)) {
-    // The user is being remembered...
-}
-```
-
-> If you are using the built-in `AuthenticationController` that is shipped with **Rinvex Fort**, the proper logic to "remember" users is already implemented by the controller.
-
-If you are "remembering" users, you may use the `viaRemember` method to determine if the user was authenticated using the "remember me" cookie:
-
-```php
-if (Auth::viaRemember()) {
-    //
-}
-```
-
 ### Other Authentication Methods
 
 #### Authenticate A User Instance
@@ -352,7 +366,7 @@ Auth::loginUsingId(1);
 Auth::loginUsingId(1, true);
 ```
 
-### Authenticate A User Once
+#### Authenticate A User Once
 
 You may use the `once` method to log a user into the application for a single request. No sessions or cookies will be utilized, which means this method may be helpful when building a stateless API:
 
@@ -462,7 +476,6 @@ As you can see in the example above, the callback passed to the `extend` method 
     ],
 ],
 ```
-
 
 ## Adding Custom User Providers
 
