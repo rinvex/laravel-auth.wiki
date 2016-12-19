@@ -27,6 +27,10 @@
 
 In addition to providing [authentication](https://github.com/rinvex/fort/wiki/4\)-Authentication) services out of the box, **Rinvex Fort** also provides a simple way to authorize user actions against a given resource. Like authentication, **Rinvex Fort**'s approach to authorization is simple, and there are two primary ways of authorizing actions: gates and policies, which is utilized to afford you with two convenient features: abilities and roles.
 
+While Laravel doesn't provide the concept of user roles out of the box, **Rinvex Fort** adds this important dimension to the equation for a better user management system through a proper Role Based Access Control.
+
+**Rinvex Fort** extends Laravel's gate to allow you to save abilities and roles in a database, and thus you get full benefit of using the intuitive and powerful Laravel authorization techniques while still having the luxury of saving your ACL dynamically in a database.
+
 Think of gates and policies like routes and controllers. Gates provide a simple, Closure based approach to authorization while policies, like controllers, group their logic around a particular model or resource. We'll explore gates first and then examine policies.
 
 You do not need to choose between exclusively using gates or exclusively using policies when building an application. Most applications will most likely contain a mixture of gates and policies, and that is perfectly fine! Gates are most applicable to actions which are not related to any model or resource, such as viewing an administrator dashboard. In contrast, policies should be used when you wish to authorize an action for a particular model or resource.
