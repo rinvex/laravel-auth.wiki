@@ -9,13 +9,13 @@
 3. Execute migrations:
 
     ```shell
-    php artisan migrate
+    php artisan migrate --path="vendor/rinvex/fort/database/migrations"
     ```
 
 4. **Optionally** seed your database with sample data:
 
     ```shell
-    php artisan db:seed --class=RinvexFortDatabaseSeeder
+    php artisan db:seed --class="RinvexFortDatabaseSeeder"
     ```
 
 5. **Optionally** you can publish resources as needed:
