@@ -34,11 +34,10 @@ All user sessions are handled through a precise persistence management system, t
 
 Don't worry if this all sounds confusing now! Many applications will never need to modify the default authentication configuration.
 
-### Notes
-
-- **Rinvex Fort** overrides implicitly the default eloquent user provider `eloquent`, the default Laravel `session` guard, and both the `auth` and the `guest` middleware automatically behind scenes.
-- The new `session` guard shipped with this package checks user's state, if it's moderated then it won't be able to login. Reference: `\Rinvex\Fort\Guards\SessionGuard::login`
-- Every login attempt is checked for verified email address, if it's not verified then it fails. Also it checks if Two-Factor authentication is enabled or not, if enabled it will redirect back to Two-Factor authentication form that's required before proceeding.
+> **Notes:**
+> - **Rinvex Fort** overrides implicitly the default eloquent user provider `eloquent`, the default Laravel `session` guard, and both the `auth` and the `guest` middleware automatically behind scenes.
+> - The new `session` guard shipped with this package checks user's state, if it's moderated then it won't be able to login. Reference: `\Rinvex\Fort\Guards\SessionGuard::login`
+> - Every login attempt is checked for verified email address, if it's not verified then it fails. Also it checks if Two-Factor authentication is enabled or not, if enabled it will redirect back to Two-Factor authentication form that's required before proceeding.
 
 
 ## Database Considerations
@@ -96,11 +95,11 @@ Now that you have routes and views setup for the included authentication control
 
 When a user is successfully authenticated, they will be redirected to `/`, while if a user is not successfully authenticated, they will be automatically redirected back to the login form.
 
-#### Username Customization
+### Username Customization
 
 By default, **Rinvex Fort** can identify the login field type whether it's `email` or `username`, use that field for authentication, and behave accordingly. 
 
-#### Guard Customization
+### Guard Customization
 
 You may also customize the "guard" that is used to authenticate and register users. To get started, define a `guard` property on any of your controllers. The property should contain the guard name:
 
@@ -108,7 +107,7 @@ You may also customize the "guard" that is used to authenticate and register use
 protected $guard = 'auth';
 ```
 
-#### Broker Customization
+### Broker Customization
 
 You may as well customize the "broker" that is used to reset password and verify email. To get started, define a `broker` property on your `PasswordResetController`, or `EmailVerificationController`. The property should contain the broker name:
 
@@ -116,7 +115,7 @@ You may as well customize the "broker" that is used to reset password and verify
 protected $broker = 'users';
 ```
 
-#### Validation Rules
+### Validation Rules
 
 Almost all frontend forms has validation rules to check for correct data format, and these rules are stored in [Form Request](https://laravel.com/docs/5.3/validation#authorizing-form-requests) classes as follows:
 
@@ -133,7 +132,7 @@ Almost all frontend forms has validation rules to check for correct data format,
 
 Similarly, you can find the backend validation rules under the `Rinvex\Fort\Http\Requests\Backend` namespace if needed.
 
-#### Validation / Storage Customization
+### Validation / Storage Customization
 
 To modify the form fields that are required when a new user registers with your application, or to customize how new users are stored into your database, you may modify the `RegistrationController` class. This class is responsible for validating and creating new users of your application.
 
@@ -180,7 +179,7 @@ class ProfileController extends Controller
 }
 ```
 
-#### Determining If The Current User Is Authenticated
+### Determining If The Current User Is Authenticated
 
 To determine if the user is already logged into your application, you may use the `check` method on the `Auth` facade, which will return `true` if the user is authenticated:
 
@@ -213,7 +212,7 @@ public function __construct()
 }
 ```
 
-#### Specifying A Guard
+### Specifying A Guard
 
 When attaching the `auth` middleware to a route, you may also specify which guard should be used to authenticate the user. The guard specified should correspond to one of the keys in the `guards` array of your `auth.php` configuration file:
 
@@ -271,7 +270,7 @@ The `attempt` method will return a string representing the login attempt result.
 
 The `intended` method on the redirector will redirect the user to the URL they were attempting to access before being intercepted by the authentication middleware. A fallback URI may be given to this method in case the intended destination is not available.
 
-#### Specifying Additional Conditions
+### Specifying Additional Conditions
 
 If you wish, you also may add extra conditions to the authentication query in addition to the user's e-mail and password. For example, we may verify that user is marked as not "moderated":
 
@@ -283,7 +282,7 @@ if (Auth::attempt(['email' => $email, 'password' => $password, 'moderated' => 0]
 
 > In these examples, `email` is not a required option, it is merely used as an example. You should use whatever column name corresponds to a "username" in your database.
 
-#### Accessing Specific Guard Instances
+### Accessing Specific Guard Instances
 
 You may specify which guard instance you would like to utilize using the `guard` method on the `Auth` facade. This allows you to manage authentication for separate parts of your application using entirely separate authenticatable models or user tables.
 
@@ -295,7 +294,7 @@ if (Auth::guard('admin')->attempt($credentials)) {
 }
 ```
 
-#### Logging Out
+### Logging Out
 
 To log users out of your application, you may use the `logout` method on the `Auth` facade. This will clear the authentication information in the user's session:
 
@@ -353,7 +352,7 @@ Auth::loginUsingId(1);
 Auth::loginUsingId(1, true);
 ```
 
-#### Authenticate A User Once
+### Authenticate A User Once
 
 You may use the `once` method to log a user into the application for a single request. No sessions or cookies will be utilized, which means this method may be helpful when building a stateless API:
 
@@ -375,7 +374,7 @@ Route::get('profile', function() {
 
 Once the middleware has been attached to the route, you will automatically be prompted for credentials when accessing the route in your browser. By default, the `auth.basic` middleware will use the `email` column on the user record as the "username".
 
-#### A Note On FastCGI
+### A Note On FastCGI
 
 If you are using PHP FastCGI, HTTP Basic authentication may not work correctly out of the box. The following lines should be added to your `.htaccess` file:
 
