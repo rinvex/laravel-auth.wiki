@@ -15,7 +15,7 @@ Most web applications provide a way for users to verify their email addresses. R
 
 Before getting started, note that your `Rinvex\Fort\Model\User` model included with **Rinvex Fort** implements the `Rinvex\Fort\Contracts\CanVerifyEmailContract` contract, and uses the `Rinvex\Fort\Traits\CanVerifyEmail` trait to include the methods needed to implement the interface.
 
-#### Generating The Email Verification Token Table Migration
+### Generating The Email Verification Token Table Migration
 
 Next, a table must be created to store the email verification tokens. The migration for this table is included with **Rinvex Fort** out of the box, and resides in the `vendor/rinvex/fort/database/migrations` directory. So, all you need to do is run your database migrations:
 
@@ -29,7 +29,7 @@ php artisan migrate
 
 ## Views
 
-Again, **Rinvex Fort** is shipped with all of the necessary views for password reset. These views are placed in `vendor/rinvex/fort/resources/views/frontend/verification/email`. You are free to customize them as needed for your application.
+Again, **Rinvex Fort** is shipped with all of the necessary views for email verification. These views are placed in `vendor/rinvex/fort/resources/views/frontend/verification/email`. You are free to customize them as needed for your application.
 
 ## After Verifying Emails
 
@@ -54,19 +54,19 @@ protected $broker;
 
 ### Reset Email Customization
 
-You may easily modify the notification class used to send the password reset link to the user. To get started, override the `sendPasswordResetNotification` method on your `User` model. Within this method, you may send the notification using any notification class you choose. The password reset `$token` array is the first argument received by the method including token hash, email, ip, agent ..etc and the second argument is the expiration time of that token:
+You may easily modify the notification class used to send the email verification link to the user. To get started, override the `sendEmailVerificationNotification` method on your `User` model. Within this method, you may send the notification using any notification class you choose. The password reset `$token` array is the first argument received by the method including token hash, email, ip, agent ..etc and the second argument is the expiration time of that token:
 
 ```php
 /**
- * Send the password reset notification.
+ * Send the email verification notification.
  *
  * @param array  $token
  * @param string $expiration
  *
  * @return void
  */
-public function sendPasswordResetNotification(array $token, $expiration)
+public function sendEmailVerificationNotification(array $token, $expiration)
 {
-    $this->notify(new PasswordResetNotification($token, $expiration));
+    $this->notify(new EmailVerificationNotification($token, $expiration));
 }
 ```
