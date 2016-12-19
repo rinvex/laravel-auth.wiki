@@ -12,7 +12,13 @@
     php artisan migrate
     ```
 
-4. **Optionally** you can publish resources as needed:
+4. **Optionally** seed your database with sample data:
+
+    ```shell
+    php artisan db:seed --class=RinvexFortDatabaseSeeder
+    ```
+
+5. **Optionally** you can publish resources as needed:
 
     ```shell
     // Publish migration files
@@ -28,4 +34,4 @@
     php artisan vendor:publish --tag="lang"
     ```
 
-5. Done!
+6. Done!
