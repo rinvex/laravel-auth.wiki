@@ -1,192 +1,186 @@
-### Login
+## Login
 
 **Route URI:** `/auth/login`
 
-**Route name:** `rinvex.fort.auth.login` 
+**Route name:** `rinvex.fort.frontend.auth.login` 
 
 ```php
-\Rinvex\Fort\Http\Controllers\AuthenticationController::showLogin
+\Rinvex\Fort\Http\Controllers\Frontend\AuthenticationController::form
 ````
 ![Rinvex Fort - Login](https://rinvex.com/assets/frontend/layout/img/products/rinvex-fort/login.png)
 
-### Logout
+## Logout
 
 **Route URI:** `/auth/logout`
 
-**Route name:** `rinvex.fort.auth.logout` 
+**Route name:** `rinvex.fort.frontend.auth.logout` 
 
 ```php
-\Rinvex\Fort\Http\Controllers\AuthenticationController::logout
+\Rinvex\Fort\Http\Controllers\Frontend\AuthenticationController::logout
 ```
 
-### Register
+## Register
 
 **Route URI:** `/auth/register`
 
-**Route name:** `rinvex.fort.auth.register` 
+**Route name:** `rinvex.fort.frontend.auth.register` 
 
 ```php
-\Rinvex\Fort\Http\Controllers\AuthenticationController::showRegisteration
+\Rinvex\Fort\Http\Controllers\Frontend\RegistrationController::form
 ```
 ![Rinvex Fort - Register](https://rinvex.com/assets/frontend/layout/img/products/rinvex-fort/register.png)
 
-### User Account
+## User Settings
 
-**Route URI:** `/account/page`
+**Route URI:** `/user/settings`
 
-**Route name:** `rinvex.fort.account.page` 
+**Route name:** `rinvex.fort.frontend.user.settings` 
 
 ```php
-\Rinvex\Fort\Http\Controllers\AccountController::showAccountUpdate
+\Rinvex\Fort\Http\Controllers\Frontend\UserSettingsController::edit
 ```
 ![Rinvex Fort - Profile](https://rinvex.com/assets/frontend/layout/img/products/rinvex-fort/profile.png)
 
-### Active Sessions
+## Active Sessions
 
-**Route URI:** `/account/sessions`
+**Route URI:** `/user/sessions`
 
-**Route name:** `rinvex.fort.account.sessions` 
+**Route name:** `rinvex.fort.frontend.user.sessions` 
 
 ```php
-\Rinvex\Fort\Http\Controllers\AccountController::showAccountSessions
+\Rinvex\Fort\Http\Controllers\Frontend\UserSessionsController::index
 ```
 ![Rinvex Fort - Active Sessions](https://rinvex.com/assets/frontend/layout/img/products/rinvex-fort/sessions.png)
 
-### Flush Selected Session
+## Flush Sessions
 
-**Route URI:** `/account/sessions/flush/{token}`
+**Route URI:** `/user/sessions/flush`
 
-**Route name:** `rinvex.fort.account.sessions.flush` 
-
-```php
-\Rinvex\Fort\Http\Controllers\AccountController::processSessionFlush
-```
-### Flush All Active Sessions
-
-**Route URI:** `/account/sessions/flushall`
-
-**Route name:** `rinvex.fort.account.sessions.flushall` 
+**Route name:** `rinvex.fort.frontend.user.sessions.flush` 
 
 ```php
-\Rinvex\Fort\Http\Controllers\AccountController::processSessionFlush
+\Rinvex\Fort\Http\Controllers\Frontend\UserSessionsController::flush
 ```
 ![Rinvex Fort - Flush All Sessions](https://rinvex.com/assets/frontend/layout/img/products/rinvex-fort/flushall-sessions.png)
 
-### Enable Two-Factor TOTP
+## Enable Two-Factor TOTP
 
-**Route URI:** `/account/twofactor/totp/enable`
+**Route URI:** `/user/twofactor/totp/enable`
 
-**Route name:** `rinvex.fort.account.twofactor.totp.enable` 
+**Route name:** `rinvex.fort.frontend.user.twofactor.totp.enable` 
 
 ```php
-\Rinvex\Fort\Http\Controllers\AccountController::showTwoFactorTotpEnable
+\Rinvex\Fort\Http\Controllers\Frontend\TwoFactorSettingsController::enableTotp
 ```
 ![Rinvex Fort - Two-Factor TOTP](https://rinvex.com/assets/frontend/layout/img/products/rinvex-fort/twofactor-totp.png)
 
-### Disable Two-Factor TOTP
+## Disable Two-Factor TOTP
 
-**Route URI:** `/account/twofactor/totp/disable`
+**Route URI:** `/user/twofactor/totp/disable`
 
-**Route name:** `rinvex.fort.account.twofactor.totp.disable` 
+**Route name:** `rinvex.fort.frontend.user.twofactor.totp.disable` 
 
 ```php
-\Rinvex\Fort\Http\Controllers\AccountController::processTwoFactorTotpDisable
+\Rinvex\Fort\Http\Controllers\Frontend\TwoFactorSettingsController::disableTotp
 ```
-### Backup Two-Factor TOTP
 
-**Route URI:** `/account/twofactor/totp/backup`
+## Backup Two-Factor TOTP
 
-**Route name:** `rinvex.fort.account.twofactor.totp.backup` 
+**Route URI:** `/user/twofactor/totp/backup`
+
+**Route name:** `rinvex.fort.frontend.user.twofactor.totp.backup` 
 
 ```php
-\Rinvex\Fort\Http\Controllers\AccountController::processTwoFactorTotpBackup
+\Rinvex\Fort\Http\Controllers\Frontend\TwoFactorSettingsController::backupTotp
 ```
 ![Rinvex Fort - Two-Factor Backup](https://rinvex.com/assets/frontend/layout/img/products/rinvex-fort/twofactor-backup.png)
 
-### Enable Two-Factor Phone
+## Enable Two-Factor Phone
 
-**Route URI:** `/account/twofactor/phone/enable`
+**Route URI:** `/user/twofactor/phone/enable`
 
-**Route name:** `rinvex.fort.account.twofactor.phone.enable` 
+**Route name:** `rinvex.fort.frontend.user.twofactor.phone.enable` 
 
 ```php
-\Rinvex\Fort\Http\Controllers\AccountController::processTwoFactorPhoneEnable
+\Rinvex\Fort\Http\Controllers\Frontend\TwoFactorSettingsController::enablePhone
 ```
-### Disable Two-Factor Phone
 
-**Route URI:** `/account/twofactor/phone/disable`
+## Disable Two-Factor Phone
 
-**Route name:** `rinvex.fort.account.twofactor.phone.disable` 
+**Route URI:** `/user/twofactor/phone/disable`
+
+**Route name:** `rinvex.fort.frontend.user.twofactor.phone.disable` 
 
 ```php
-\Rinvex\Fort\Http\Controllers\AccountController::processTwoFactorPhoneDisable
+\Rinvex\Fort\Http\Controllers\Frontend\TwoFactorSettingsController::disablePhone
 ```
-### Request Password Reset
 
-**Route URI:** `/password/request`
+## Password Reset Request
 
-**Route name:** `rinvex.fort.password.request` 
+**Route URI:** `/passwordreset/request`
+
+**Route name:** `rinvex.fort.frontend.passwordreset.request` 
 
 ```php
-\Rinvex\Fort\Http\Controllers\ResetterController::showPasswordResetRequest
+\Rinvex\Fort\Http\Controllers\Frontend\ResetterController::request
 ```
 ![Rinvex Fort - Request Password Reset](https://rinvex.com/assets/frontend/layout/img/products/rinvex-fort/request-password-reset.png)
 
-### Password Reset
+## Password Reset Process
 
-**Route URI:** `/password/reset`
+**Route URI:** `/passwordreset/reset`
 
-**Route name:** `rinvex.fort.password.reset` 
+**Route name:** `rinvex.fort.frontend.passwordreset.reset` 
 
 ```php
-\Rinvex\Fort\Http\Controllers\ResetterController::showPasswordReset
+\Rinvex\Fort\Http\Controllers\Frontend\PasswordResetController::reset
 ```
 ![Rinvex Fort - Password Reset](https://rinvex.com/assets/frontend/layout/img/products/rinvex-fort/password-reset.png)
 
-### Request Email Verification
+## Email Verification Request
 
-**Route URI:** `/verification/email`
+**Route URI:** `/verification/email/request`
 
-**Route name:** `rinvex.fort.verification.email` 
+**Route name:** `rinvex.fort.frontend.verification.email.request` 
 
 ```php
-\Rinvex\Fort\Http\Controllers\VerificationController::showEmailVerificationRequest
+\Rinvex\Fort\Http\Controllers\Frontend\EmailVerificationController::request
 ```
 ![Rinvex Fort - Request Email Verification](https://rinvex.com/assets/frontend/layout/img/products/rinvex-fort/request-email-verification.png)
 
-### Email Verification
+## Email Verification Process
 
 **Route URI:** `/verification/email/verify`
 
-**Route name:** `rinvex.fort.verification.email.verify` 
+**Route name:** `rinvex.fort.frontend.verification.email.verify` 
 
 ```php
-\Rinvex\Fort\Http\Controllers\VerificationController::processEmailVerification
+\Rinvex\Fort\Http\Controllers\Frontend\EmailVerificationController::verify
 ```
 
-### Request Phone Verification
+## Phone Verification Request
 
-**Route URI:** `/verification/phone`
+**Route URI:** `/verification/phone/request`
 
-**Route name:** `rinvex.fort.verification.phone` 
+**Route name:** `rinvex.fort.frontend.verification.phone.request`
 
 ```php
-\Rinvex\Fort\Http\Controllers\VerificationController::showPhoneVerificationRequest
+\Rinvex\Fort\Http\Controllers\Frontend\PhoneVerificationController::request
 ```
 ![Rinvex Fort - Request Phone Verification](https://rinvex.com/assets/frontend/layout/img/products/rinvex-fort/request-phone-verification.png)
 
-### Phone Verification
+## Phone Verification Process
 
 **Route URI:** `/verification/phone/verify`
 
-**Route name:** `rinvex.fort.verification.phone.verify` 
+**Route name:** `rinvex.fort.frontend.verification.phone.verify` 
 
 ```php
-\Rinvex\Fort\Http\Controllers\VerificationController::showPhoneVerification
+\Rinvex\Fort\Http\Controllers\Frontend\PhoneVerificationController::verify
 ```
 ![Rinvex Fort - Phone Verification](https://rinvex.com/assets/frontend/layout/img/products/rinvex-fort/phone-verification.png)
 
-### Alert Messages
+## Alert Messages
 
 ![Rinvex Fort - Success Alert](https://rinvex.com/assets/frontend/layout/img/products/rinvex-fort/alert-success.png)
 
