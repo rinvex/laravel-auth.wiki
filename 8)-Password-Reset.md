@@ -1,9 +1,9 @@
 - [Introduction](#introduction)
-- [Database Considerations](#resetting-database)
-- [Routing](#resetting-routing)
-- [Views](#resetting-views)
+- [Database Considerations](#database-considerations)
+- [Routing](#routing)
+- [Views](#views)
 - [After Resetting Passwords](#after-resetting-passwords)
-- [Customization](#password-customization)
+- [Customization](#customization)
 
 ## Introduction
 
