@@ -2,7 +2,7 @@
 - [Database Considerations](#database-considerations)
 - [Routing](#routing)
 - [Views](#views)
-- [After Resetting Passwords](#after-resetting-passwords)
+- [After Verifying Emails](#after-verifying-emails)
 - [Customization](#customization)
 
 ## Introduction
@@ -25,7 +25,7 @@ php artisan migrate
 
 ## Routing
 
-**Rinvex Fort** includes `Rinvex\Fort\Http\Controllers\Frontend\EmailVerificationController` class that contains the logic necessary to e-mail verification links and verify the verification tokens. All of the routes needed to perform password resets already included with **Rinvex Fort** out of the box. You can just start using it smoothly.
+**Rinvex Fort** includes `Rinvex\Fort\Http\Controllers\Frontend\EmailVerificationController` class that contains the logic necessary to e-mail verification links and verify the verification tokens. All of the routes needed to perform email verifications already included with **Rinvex Fort** out of the box. You can just start using it smoothly.
 
 ## Views
 
@@ -33,19 +33,19 @@ Again, **Rinvex Fort** is shipped with all of the necessary views for email veri
 
 ## After Verifying Emails
 
-If you are fine with the pre-defined routes and views to verify your user's email addresses, you may simply access the route in your browser at `/verification/email/request`. The `EmailVerificationController` included with **Rinvex Fort** already includes the logic to send the verification link e-mails and the logic to verify user email addresses. After a password is reset, the user will automatically redirected to `/`.
+If you are fine with the pre-defined routes and views to verify your user's email addresses, you may simply access the route in your browser at `/verification/email/request`. The `EmailVerificationController` included with **Rinvex Fort** already includes the logic to send the verification link e-mails and the logic to verify user email addresses. After an email is verified, the user will automatically redirected to `/`.
 
 > **Note:** By default, email verification tokens expire after one hour. You may change this via the email verification `expire` option in your `config/rinvex.fort.php` file (assuming you already published config).
 
 ## Customization
 
-### Password Broker Customization
+### Email Verifier Broker Customization
 
-In your `config/rinvex.fort.php` configuration file, you may configure multiple password "brokers", which may be used to reset passwords on multiple user tables. You can customize the included `PasswordResetController` to use the broker of your choice by overriding the `broker` property:
+In your `config/rinvex.fort.php` configuration file, you may configure multiple email verifier "brokers", which may be used to verify emails on multiple user tables. You can customize the included `EmailVerificationController` to use the broker of your choice by overriding the `broker` property:
 
 ```php
 /**
- * The password broker.
+ * The broker name.
  *
  * @var string
  */
@@ -54,7 +54,7 @@ protected $broker;
 
 ### Reset Email Customization
 
-You may easily modify the notification class used to send the email verification link to the user. To get started, override the `sendEmailVerificationNotification` method on your `User` model. Within this method, you may send the notification using any notification class you choose. The password reset `$token` array is the first argument received by the method including token hash, email, ip, agent ..etc and the second argument is the expiration time of that token:
+You may easily modify the notification class used to send the email verification link to the user. To get started, override the `sendEmailVerificationNotification` method on your `User` model. Within this method, you may send the notification using any notification class you choose. The email verifier `$token` array is the first argument received by the method including token hash, email, ip, agent ..etc and the second argument is the expiration time of that token:
 
 ```php
 /**
