@@ -1,5 +1,3 @@
-## Table Of Contents
-
 - [Introduction](#introduction)
 - [Usage](#usage)
 - [Database Considerations](#database-considerations)
