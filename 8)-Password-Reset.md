@@ -4,6 +4,8 @@
 - [Views](#views)
 - [After Resetting Passwords](#after-resetting-passwords)
 - [Customization](#customization)
+    - [Password Broker Customization](#password-broker-customization)
+    - [Reset Email Customization](#reset-email-customization)
 
 ## Introduction
 
