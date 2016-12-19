@@ -1,6 +1,5 @@
 - [Introduction](#introduction)
 - [Database Considerations](#database-considerations)
-    - [Generating The Email Verification Token Table Migration](#generating-the-email-verification-token-table-migration)
 - [Routing](#routing)
 - [Views](#views)
 - [After Verifying Emails](#after-verifying-emails)
