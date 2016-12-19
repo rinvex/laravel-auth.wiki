@@ -33,7 +33,7 @@ Again, **Rinvex Fort** is shipped with all of the necessary views for password r
 
 ## After Resetting Passwords
 
-Once you have defined the routes and views to reset your user's passwords, you may simply access the route in your browser at `/passwordreset/request`. The `PasswordResetController` included with **Rinvex Fort** already includes the logic to send the password reset link e-mails the logic to reset user passwords. After a password is reset, the user will automatically be logged into the application and redirected to `/`.
+Once you have defined the routes and views to reset your user's passwords, you may simply access the route in your browser at `/passwordreset/request`. The `PasswordResetController` included with **Rinvex Fort** already includes the logic to send the password reset link e-mails and the logic to reset user passwords. After a password is reset, the user will automatically be logged into the application and redirected to `/`.
 
 > **Note:** By default, password reset tokens expire after one hour. You may change this via the password reset `expire` option in your `config/rinvex.fort.php` file (assuming you already published it).
 
