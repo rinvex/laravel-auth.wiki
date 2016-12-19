@@ -1,7 +1,7 @@
 - [Features](#features)
 - [Authentication and Authorization](#authentication-and-authorization)
-- [A Sense Of Security](#a-sense-of-security)
 - [Role Based Access Control](#role-based-access-control)
+- [A Sense Of Security](#a-sense-of-security)
 
 ## Features
 
