@@ -1,9 +1,12 @@
 - [Introduction](#introduction)
 - [Database Considerations](#database-considerations)
+    - [Generating The Email Verification Token Table Migration](#generating-the-email-verification-token-table-migration)
 - [Routing](#routing)
 - [Views](#views)
 - [After Verifying Emails](#after-verifying-emails)
 - [Customization](#customization)
+    - [Email Verifier Broker Customization](#email-verifier-broker-customization)
+    - [Reset Email Customization](#reset-email-customization)
 
 ## Introduction
 
