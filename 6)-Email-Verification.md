@@ -9,6 +9,10 @@
 
 Most web applications provide a way for users to verify their email addresses. Rather than forcing you to re-implement this on each application, **Rinvex Fort** provides convenient methods for sending verification reminders and performing email verifications.
 
+Email verifications could be enabled or disabled through config options, and when enabled users must verify their emails before being able to login.
+
+If the user changed email address, the previous email verification will be invalidated, and another validation process has to be gone though; Otherwise it won't be possible to re-login again after session expires without such email re-verification.
+
 > **Note:** Before using the email verification features of **Rinvex Fort**, your user must use the `Illuminate\Notifications\Notifiable` trait. It's already used by default for the shipped `Rinvex\Fort\Models\User` model.
 
 ## Database Considerations
