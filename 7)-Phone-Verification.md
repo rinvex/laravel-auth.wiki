@@ -1,5 +1,5 @@
 - [Introduction](#introduction)
-    - [Database Considerations](#database-considerations)
+- [Database Considerations](#database-considerations)
 - [Usage](#usage)
 - [Routing](#routing)
 - [Views](#views)
@@ -21,7 +21,7 @@ If the user changed profile's country or phone number, the Two-Factor phone auth
 
 > **Note:** Before using the phone verification features of **Rinvex Fort**, your user must use the `Illuminate\Notifications\Notifiable` trait. It's already used by default for the shipped `Rinvex\Fort\Models\User` model.
 
-### Database Considerations
+## Database Considerations
 
 Before getting started, note that your `Rinvex\Fort\Model\User` model included with **Rinvex Fort** implements the `Rinvex\Fort\Contracts\CanVerifyPhoneContract` contract, and uses the `Rinvex\Fort\Traits\CanVerifyPhone` trait to include the methods needed to implement the interface.
 
