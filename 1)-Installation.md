@@ -15,7 +15,7 @@
 4. **Optionally** seed your database with sample data:
 
     ```shell
-    php artisan db:seed --class="RinvexFortDatabaseSeeder"
+    php artisan db:seed --class="\Rinvex\Fort\Seeds\DatabaseSeeder"
     ```
 
 5. **Optionally** you can publish resources as needed:
