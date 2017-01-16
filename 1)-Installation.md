@@ -22,16 +22,16 @@
 
     ```shell
     // Publish migration files
-    php artisan vendor:publish --tag="migrations"
+    php artisan vendor:publish --tag="migrations" --provider="Rinvex\Fort\Providers\FortServiceProvider"
 
     // Publish configuration files
-    php artisan vendor:publish --tag="config"
+    php artisan vendor:publish --tag="config" --provider="Rinvex\Fort\Providers\FortServiceProvider"
 
     // Publish view files
-    php artisan vendor:publish --tag="views"
+    php artisan vendor:publish --tag="views" --provider="Rinvex\Fort\Providers\FortServiceProvider"
 
     // Publish language files
-    php artisan vendor:publish --tag="lang"
+    php artisan vendor:publish --tag="lang" --provider="Rinvex\Fort\Providers\FortServiceProvider"
     ```
 
 6. Done!
