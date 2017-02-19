@@ -4,6 +4,7 @@
 
     ```php
     Rinvex\Fort\Providers\FortServiceProvider::class,
+    Rinvex\Fort\Providers\FortDeferredServiceProvider::class,
     ```
 
 3. Execute migrations:
