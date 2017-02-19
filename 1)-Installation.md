@@ -1,6 +1,6 @@
 1. Install through `composer require rinvex/fort`
 
-2. Open `config/app.php` and add the following line to the end of `providers` array:
+2. Open `config/app.php` and add the following lines to the end of `providers` array:
 
     ```php
     Rinvex\Fort\Providers\FortServiceProvider::class,
