@@ -24,7 +24,9 @@
     php artisan db:seed --class="\Rinvex\Fort\Seeds\DatabaseSeeder"
     ```
 
-6. **Optionally** you can publish resources as needed:
+6. **Want to get started fast?** Just run `php artisan make:auth` in a fresh Laravel application. Then, navigate your browser to `http://your-app.dev/auth/register` or any other URL that is assigned to your application. This command will take care of scaffolding your entire authentication system!
+
+7. **Optionally** you can publish resources as needed:
 
     ```shell
     // Publish migration files
@@ -33,11 +35,13 @@
     // Publish configuration files
     php artisan vendor:publish --tag="config" --provider="Rinvex\Fort\Providers\FortServiceProvider"
 
-    // Publish view files
-    php artisan vendor:publish --tag="views" --provider="Rinvex\Fort\Providers\FortServiceProvider"
-
     // Publish language files
     php artisan vendor:publish --tag="lang" --provider="Rinvex\Fort\Providers\FortServiceProvider"
     ```
 
-7. Done!
+8. Done!
+
+> **Note:** The following default files are no longer needed, and you can safely delete:
+> - app/User.php
+> - database/migrations/2014_10_12_000000_create_users_table.php
+> - database/migrations/2014_10_12_100000_create_password_resets_table.php
