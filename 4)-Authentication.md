@@ -37,7 +37,7 @@ While **Rinvex Fort** package complies almost in every way with default Laravel 
 
 ## Introduction
 
-> **To get started fast** this package take care of scaffolding your entire authentication system! It's shipped with all basic functionality with required routes, controllers, migrations, and other resources ready for usage.
+> **Want to get started fast?** Just run `php artisan make:auth` and `php artisan migrate` in a fresh Laravel application, and after [installing](https://github.com/rinvex/fort/wiki/1\)-Installation) **Rinvex Fort**. Then, navigate your browser to `http://your-app.dev/auth/register` or any other URL that is assigned to your application. These two commands will take care of scaffolding your entire authentication system! **Rinvex Fort** is shipped with all basic functionality including required routes, controllers, views, migrations, and other resources ready for usage.
 
 **Rinvex Fort** makes implementing authentication very simple. In fact, almost everything is configured for you out of the box. Configuration file is located at `vendor/rinvex/fort/config/config.php` by default, but after publishing this package's configuration files via `php artisan vendor:publish --tag="config"` it will be located at `config/rinvex.fort.php`, which contains several well documented options for tweaking the behavior of the authentication services.
 
