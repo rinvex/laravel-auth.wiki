@@ -18,4 +18,4 @@
 
 Additionally, **Ability**, **Role**, and **User** models fire several [Eloquent Events](https://laravel.com/docs/5.4/eloquent#events), allowing you to hook into the following points in a model's lifecycle: `creating`, `created`, `updating`, `updated`, `saving`, `saved`, `deleting`, `deleted`,  `restoring`, `restored`, `validating`, `validated`. 
 
-Also for **Ability** there's few more events: `attaching`, `attached`, `detaching`, `detached`, while **Role** model it has additional events as well: `attaching`,`attached`,`syncing`,`synced`,`detaching`,`detached`.
+Also for **Ability** there's few more events: `attaching`, `attached`, `detaching`, `detached`, while **Role** model it has additional events as well: `attaching`, `attached`, `syncing`, `synced`, `detaching`, `detached`.
