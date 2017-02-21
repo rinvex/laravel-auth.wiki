@@ -7,19 +7,24 @@
     Rinvex\Fort\Providers\FortDeferredServiceProvider::class,
     ```
 
-3. Execute migrations:
+3. Modify your **config/auth.php (providers.users.model)** to:
+    ```php
+    Rinvex\Fort\Models\User::class
+    ```
+
+4. Execute migrations:
 
     ```shell
     php artisan migrate --path="vendor/rinvex/fort/database/migrations"
     ```
 
-4. **Optionally** seed your database with sample data:
+5. **Optionally** seed your database with sample data:
 
     ```shell
     php artisan db:seed --class="\Rinvex\Fort\Seeds\DatabaseSeeder"
     ```
 
-5. **Optionally** you can publish resources as needed:
+6. **Optionally** you can publish resources as needed:
 
     ```shell
     // Publish migration files
@@ -35,4 +40,4 @@
     php artisan vendor:publish --tag="lang" --provider="Rinvex\Fort\Providers\FortServiceProvider"
     ```
 
-6. Done!
+7. Done!
