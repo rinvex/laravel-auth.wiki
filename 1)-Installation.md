@@ -20,10 +20,11 @@
 
 5. **Optionally** seed your database with sample data:
 
+    > **WARNING:** This action will delete all current users/roles/abilities data every time it runs, before seeding the database (Can NOT be UNDONE!)
+
     ```shell
     php artisan db:seed --class="\Rinvex\Fort\Seeds\DatabaseSeeder"
     ```
-    > **WARNING:** This action will delete all current users/roles/abilities data every time it runs, before seeding the database (Can NOT be UNDONE!)
 
 6. **Want to get started fast?** Just run `php artisan make:auth` in a fresh Laravel application. Then, navigate your browser to `http://your-app.dev/auth/register` or any other URL that is assigned to your application. This command will take care of scaffolding your entire authentication system!
 
