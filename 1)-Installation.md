@@ -40,8 +40,16 @@
     // Publish language files
     php artisan vendor:publish --tag="lang" --provider="Rinvex\Fort\Providers\FortServiceProvider"
     ```
+8. **Optionally** you can add extra layer of security and prevent browser cache for secured areas:
 
-8. Done!
+    > **Note:** This is recommended by **OWASP** in their guide of [**Testing for Logout and Browser Cache Management (OWASP-AT-007)**](https://www.owasp.org/index.php/Testing_for_Logout_and_Browser_Cache_Management_(OWASP-AT-007)). This package ships with a middleware exactly for that purpose, to use it open your `App\Http\Kernel` class, and add the following line inside the `$routeMiddleware` array:
+    ```php
+    'nohttpcache' => \App\Http\Middleware\NoHttpCache::class,
+    ```
+
+    Then you can use that middleware on your routes and route groups.
+
+9. Done!
 
 > **Note:** The following default files are no longer needed, and you can safely delete:
 > - app/User.php
