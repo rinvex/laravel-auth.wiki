@@ -42,12 +42,10 @@
     ```
 8. **Optionally** you can add extra layer of security and prevent browser cache for secured areas:
 
-    This package ships with a middleware exactly for that purpose, to use it open your `App\Http\Kernel` class, and add the following line inside the `$routeMiddleware` array:
+    This package ships with a middleware exactly for that purpose, to use it open your `App\Http\Kernel` class, and add the following line inside the `$routeMiddleware` array, then you can use that middleware on your routes and route groups:
     ```php
     'nohttpcache' => \Rinvex\Fort\Http\Middleware\NoHttpCache::class,
     ```
-
-    Then you can use that middleware on your routes and route groups.
 
     > **Note:** This is recommended by **OWASP** in their guide of [**Testing for Logout and Browser Cache Management (OWASP-AT-007)**](https://www.owasp.org/index.php/Testing_for_Logout_and_Browser_Cache_Management_(OWASP-AT-007)). 
 
