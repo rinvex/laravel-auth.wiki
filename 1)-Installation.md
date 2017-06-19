@@ -18,7 +18,9 @@
     php artisan migrate --path="vendor/rinvex/fort/database/migrations"
     ```
 
-5. **Optionally** seed your database with sample data:
+5. **Mandatory** change your session driver to `database`, this package depends on db-stored sessions for session persistence management, and thus you must update your config. Supporting other drivers in the future is **not** planned, at least for now. In your `.env` file make sure you have the following line: `SESSION_DRIVER=database`
+
+6. **Optionally** seed your database with sample data:
 
     > **WARNING:** This action will delete all current users/roles/abilities data every time it runs, before seeding the database (Can NOT be UNDONE!)
 
@@ -26,9 +28,9 @@
     php artisan db:seed --class="\Rinvex\Fort\Seeds\DatabaseSeeder"
     ```
 
-6. **Want to get started fast?** Just run `php artisan make:auth` in a fresh Laravel application. Then, navigate your browser to `http://your-app.dev/auth/register` or any other URL that is assigned to your application. This command will take care of scaffolding your entire authentication system!
+7. **Want to get started fast?** Just run `php artisan make:auth` in a fresh Laravel application. Then, navigate your browser to `http://your-app.dev/auth/register` or any other URL that is assigned to your application. This command will take care of scaffolding your entire authentication system!
 
-7. **Optionally** you can publish resources as needed:
+8. **Optionally** you can publish resources as needed:
 
     ```shell
     // Publish migration files
@@ -40,7 +42,7 @@
     // Publish language files
     php artisan vendor:publish --tag="lang" --provider="Rinvex\Fort\Providers\FortServiceProvider"
     ```
-8. **Optionally** you can add extra layer of security and prevent browser cache for secured areas:
+9. **Optionally** you can add extra layer of security and prevent browser cache for secured areas:
 
     This package ships with a middleware exactly for that purpose, to use it open your `App\Http\Kernel` class, and add the following line inside the `$routeMiddleware` array, then you can use that middleware on your routes and route groups:
     ```php
@@ -49,7 +51,7 @@
 
     > **Note:** This is recommended by **OWASP** in their guide of [**Testing for Logout and Browser Cache Management (OWASP-AT-007)**](https://www.owasp.org/index.php/Testing_for_Logout_and_Browser_Cache_Management_(OWASP-AT-007)). 
 
-9. Done!
+10. Done!
 
 > **Note:** The following default files are no longer needed, and you can safely delete:
 > - app/User.php
