@@ -33,14 +33,11 @@
 8. **Optionally** you can publish resources as needed:
 
     ```shell
-    // Publish migration files
-    php artisan vendor:publish --tag="migrations" --provider="Rinvex\Fort\Providers\FortServiceProvider"
-
     // Publish configuration files
-    php artisan vendor:publish --tag="config" --provider="Rinvex\Fort\Providers\FortServiceProvider"
+    php artisan vendor:publish --tag="rinvex-fort-config"
 
-    // Publish language files
-    php artisan vendor:publish --tag="lang" --provider="Rinvex\Fort\Providers\FortServiceProvider"
+    // Publish migration files
+    php artisan vendor:publish --tag="rinvex-fort-migrations"
     ```
 9. **Optionally** you can add extra layer of security and prevent browser cache for secured areas:
 
