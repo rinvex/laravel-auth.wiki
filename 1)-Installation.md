@@ -28,7 +28,7 @@
     php artisan db:seed --class="\Rinvex\Fort\Seeds\DatabaseSeeder"
     ```
 
-7. **Want to get started fast?** Just run `php artisan make:auth` in a fresh Laravel application. Then, navigate your browser to `http://your-app.dev/auth/register` or any other URL that is assigned to your application. This command will take care of scaffolding your entire authentication system!
+7. **Want to get started fast?** Just run `php artisan make:auth` in a fresh Laravel application. Then, navigate your browser to `http://your-app.dev/auth/register` or any other URL that is assigned to your application. This command will take care of scaffolding your entire authentication system! If you ran this step, then make sure you've installed [laravelcollective/html](https://laravelcollective.com/docs/master/html#installation) package too.
 
 8. **Optionally** you can publish resources as needed:
 
